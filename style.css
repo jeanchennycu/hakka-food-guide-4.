@@ -648,24 +648,6 @@ footer .small {
     object-position: center;
 }
 
-/* 統一輪播文字位置 */
-#foodCarousel .carousel-caption {
-    position: absolute;
-    top: 50%;
-    bottom: auto;
-    left: 10%;
-    right: 10%;
-    transform: translateY(-50%);
-    text-align: center;
-}
-
-/* 手機版 */
-@media (max-width: 768px) {
-    #foodCarousel .carousel-item {
-        height: 280px;
-    }
-
-    #foodCarousel .carousel-item img {
         height: 280px;
     }
 }
