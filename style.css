@@ -1,3 +1,4 @@
+
 :root {
     --main-color: #c66b3d;
     --dark-color: #603d2e;
@@ -22,10 +23,7 @@ body {
     margin: 0;
     background-color: var(--light-color);
     color: var(--text-color);
-    font-family:
-        "Microsoft JhengHei",
-        "Noto Sans TC",
-        sans-serif;
+    font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
     line-height: 1.7;
 }
 
@@ -41,7 +39,9 @@ section {
     scroll-margin-top: 80px;
 }
 
-
+/* =========================
+   導覽列 Navbar
+========================= */
 
 .navbar {
     background-color: var(--dark-color);
@@ -84,21 +84,33 @@ section {
     box-shadow: 0 0 0 0.2rem rgba(244, 199, 165, 0.5);
 }
 
+/* =========================
+   首頁輪播 Carousel
+========================= */
 
-#foodCarousel .carousel-item .hero-img {
+#foodCarousel .carousel-item {
+    height: 400px;
+    overflow: hidden;
+}
+
+#foodCarousel .carousel-item img {
     display: block;
-    width: 100% !important;
-    height: 500px !important;
+    width: 100%;
+    height: 400px;
     object-fit: cover;
     object-position: center;
     filter: brightness(65%);
 }
 
-.carousel-caption {
-    bottom: 20%;
-    left: 12%;
-    right: 12%;
+#foodCarousel .carousel-caption {
+    position: absolute;
+    top: 50%;
+    bottom: auto;
+    left: 10%;
+    right: 10%;
+    transform: translateY(-50%);
     z-index: 2;
+    text-align: center;
 }
 
 .carousel-caption h1 {
@@ -131,7 +143,9 @@ section {
     width: 8%;
 }
 
-
+/* =========================
+   按鈕
+========================= */
 
 .btn-food {
     display: inline-block;
@@ -161,7 +175,9 @@ section {
     outline-offset: 3px;
 }
 
-
+/* =========================
+   一般區塊
+========================= */
 
 .page-section {
     padding: 75px 0;
@@ -186,7 +202,9 @@ section {
     background-color: var(--highlight-color);
 }
 
-
+/* =========================
+   白色資訊區塊
+========================= */
 
 .page-section .bg-white {
     box-shadow: 0 4px 14px rgba(75, 48, 30, 0.06);
@@ -203,6 +221,9 @@ section {
     font-weight: bold;
 }
 
+/* =========================
+   美食卡片
+========================= */
 
 .food-card {
     height: 100%;
@@ -211,9 +232,7 @@ section {
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 5px 18px rgba(75, 48, 30, 0.10);
-    transition:
-        transform 0.3s,
-        box-shadow 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .food-card:hover {
@@ -269,7 +288,9 @@ section {
     white-space: normal;
 }
 
-
+/* =========================
+   Modal 彈出視窗
+========================= */
 
 .modal-content {
     border: none;
@@ -309,7 +330,9 @@ section {
     padding: 16px 24px;
 }
 
-
+/* =========================
+   Google 地圖
+========================= */
 
 .map-frame {
     display: block;
@@ -324,7 +347,9 @@ section {
     line-height: 1.7;
 }
 
-
+/* =========================
+   Accordion 手風琴
+========================= */
 
 .accordion {
     max-width: 900px;
@@ -369,7 +394,9 @@ section {
     line-height: 1.9;
 }
 
-
+/* =========================
+   推薦表單
+========================= */
 
 #recommendForm {
     border: 1px solid #f0e2d5;
@@ -415,7 +442,9 @@ section {
     overflow-wrap: anywhere;
 }
 
-
+/* =========================
+   頁尾 Footer
+========================= */
 
 footer {
     background-color: var(--dark-color);
@@ -439,16 +468,14 @@ footer .small {
     font-size: 0.85rem;
 }
 
-
+/* =========================
+   桌面版 RWD
+========================= */
 
 @media (min-width: 992px) {
 
     .navbar .nav-link {
         margin-left: 8px;
-    }
-
-    .hero-img {
-        height: 520px;
     }
 
     .page-section {
@@ -464,18 +491,11 @@ footer .small {
     }
 }
 
+/* =========================
+   平板版 RWD
+========================= */
 
 @media (min-width: 576px) and (max-width: 991.98px) {
-
-    .hero-img {
-        height: 430px;
-    }
-
-    .carousel-caption {
-        bottom: 12%;
-        left: 10%;
-        right: 10%;
-    }
 
     .carousel-caption h1 {
         font-size: 2.5rem;
@@ -506,36 +526,18 @@ footer .small {
     }
 }
 
+/* =========================
+   手機版 RWD
+========================= */
 
+@media (max-width: 768px) {
 
-@media (max-width: 575.98px) {
-
-    body {
-        font-size: 0.95rem;
+    #foodCarousel .carousel-item {
+        height: 280px;
     }
 
-    .navbar {
-        padding: 10px 0;
-    }
-
-    .navbar-brand {
-        font-size: 1rem;
-        letter-spacing: 0;
-    }
-
-    .navbar .nav-link {
-        margin-left: 0;
-        padding: 10px 12px;
-    }
-
-    .hero-img {
-        height: 350px;
-    }
-
-    .carousel-caption {
-        bottom: 9%;
-        left: 12%;
-        right: 12%;
+    #foodCarousel .carousel-item img {
+        height: 280px;
     }
 
     .carousel-caption h1 {
@@ -559,6 +561,27 @@ footer .small {
     .carousel-control-prev,
     .carousel-control-next {
         width: 10%;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    body {
+        font-size: 0.95rem;
+    }
+
+    .navbar {
+        padding: 10px 0;
+    }
+
+    .navbar-brand {
+        font-size: 1rem;
+        letter-spacing: 0;
+    }
+
+    .navbar .nav-link {
+        margin-left: 0;
+        padding: 10px 12px;
     }
 
     .page-section {
@@ -618,7 +641,9 @@ footer .small {
     }
 }
 
-
+/* =========================
+   減少動態效果設定
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -633,21 +658,5 @@ footer .small {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
-    }
-}
-
-/* 統一輪播圖片大小 */
-#foodCarousel .carousel-item {
-    height: 400px;
-}
-
-#foodCarousel .carousel-item img {
-    width: 100%;
-    height: 400px;
-    object-fit: cover;
-    object-position: center;
-}
-
-        height: 280px;
     }
 }
