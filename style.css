@@ -635,3 +635,19 @@ footer .small {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* 輪播圖片尺寸 */
+#foodCarousel .carousel-item img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* 手機版輪播圖片 */
+@media (max-width: 768px) {
+    #foodCarousel .carousel-item img {
+        height: 280px;
+    }
+}
+
