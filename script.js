@@ -108,8 +108,13 @@ const restaurants = [
 // 3. 初始化地圖（使用 CartoDB Positron 淺色簡約底圖，呈現 Eater 編輯質感）
 const map = L.map('map').setView([HAKKA_CAMPUS.lat, HAKKA_CAMPUS.lng], 16);
 
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
   attribution: 'Tiles &copy; Esri',
+  maxZoom: 16
+}).addTo(map);
+
+// 加上銀白色街道與地標文字（選用，不加就是純黑極簡風）
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
   maxZoom: 16
 }).addTo(map);
 
