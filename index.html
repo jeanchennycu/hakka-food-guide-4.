@@ -21,6 +21,38 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- 互動式開場封面 (Landing Hero) -->
+  <section class="landing-hero" id="landing-hero">
+    <div class="hero-content">
+      <span class="hero-tag">NYCU HAKKA CAMPUS・竹北六家生活圈</span>
+      <h2 class="hero-title">今天下課，在六家吃點什麼？</h2>
+      <p class="hero-subtitle">選一個你現在的用餐情境，直接為你篩選陽明交大客家學院周邊精選好店，或直接展開完整互動地圖。</p>
+      
+      <!-- 互動情境卡片按鈕 -->
+      <div class="mood-grid">
+        <button class="mood-card" data-preset="咖啡甜點">
+          <span class="mood-icon">☕</span>
+          <strong>課間放空・咖啡甜點</strong>
+          <span>新瓦屋老屋咖啡、人氣出爐麵包</span>
+        </button>
+        <button class="mood-card" data-preset="日常正餐">
+          <span class="mood-icon">🍲</span>
+          <strong>平日午餐・暖胃正餐</strong>
+          <span>步行 5 分鐘內的高 CP 值選擇</span>
+        </button>
+        <button class="mood-card" data-preset="聚餐推薦">
+          <span class="mood-icon">🥩</span>
+          <strong>報告結束・期末聚餐</strong>
+          <span>必比登蔬食、義式餐酒與燒肉</span>
+        </button>
+      </div>
+
+      <!-- 主行動按鈕 (CTA) -->
+      <div class="hero-actions">
+        <button class="enter-map-btn" id="btn-enter-all">探索全部 8 間美食地圖 →</button>
+      </div>
+    </div>
+  </section>
   <!-- 頂部導覽列 -->
   <header class="navbar">
     <div class="brand">
