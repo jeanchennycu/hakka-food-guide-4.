@@ -1,461 +1,84 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PEG9YZHP0F"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>客院食光｜陽明交大客家文化學院周邊美食地圖</title>
 
-      gtag('config', 'G-PEG9YZHP0F');
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>客院附近能吃的食物</title>
+  <!-- Google tag (gtag.js) - 請將 G-XXXXXXXXXX 替換為你的 GA4 評估 ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
 
-    <link rel="icon" type="image/jpeg" href="dcat.jpg">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
-    
+  <!-- Google Fonts & Leaflet 地圖樣式 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
-
-    
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-    <div class="container">
-        <a class="navbar-brand" href="#home">客院附近能吃的食物</a>
-
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#navbarMenu"
-                aria-controls="navbarMenu" aria-expanded="false"
-                aria-label="切換導覽選單">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarMenu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="#home">首頁</a></li>
-                <li class="nav-item"><a class="nav-link" href="#restaurants">美食介紹</a></li>
-                <li class="nav-item"><a class="nav-link" href="#map">美食地圖</a></li>
-                <li class="nav-item"><a class="nav-link" href="#faq">常見問題</a></li>
-                <li class="nav-item"><a class="nav-link" href="#recommend">推薦美食</a></li>
-            </ul>
-        </div>
+  <!-- 頂部導覽列 -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-badge">NYCU HAKKA</span>
+      <h1>客院食光 <span>六家校區美食指南</span></h1>
     </div>
-</nav>
+    <nav class="nav-links">
+      <button class="nav-btn active" id="btn-map-view">美食地圖</button>
+      <button class="nav-btn" id="btn-about-modal">規劃理念與報告</button>
+    </nav>
+  </header>
 
-
-<header id="home">
-    <div id="foodCarousel" class="carousel slide"
-         data-bs-ride="carousel" data-bs-interval="4500">
-
-        <div class="carousel-indicators">
-            <button type="button" data-bs-target="#foodCarousel"
-                    data-bs-slide-to="0" class="active"
-                    aria-current="true" aria-label="第一張"></button>
-            <button type="button" data-bs-target="#foodCarousel"
-                    data-bs-slide-to="1" aria-label="第二張"></button>
-            <button type="button" data-bs-target="#foodCarousel"
-                    data-bs-slide-to="2" aria-label="第三張"></button>
-        </div>
-
+  <!-- 主內容區：左側清單 + 右側地圖 -->
+  <main class="main-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <p class="eyebrow">UPDATED 2026・竹北六家生活圈</p>
+        <h2>陽明交大客家學院周邊 8 間必吃精選</h2>
+        <p class="subtitle">從課間快速午餐、新瓦屋文青咖啡廳到期末聚餐燒肉，點擊卡片即可在地圖定位與導航。</p>
         
-<div class="carousel-inner">
-
-    <div class="carousel-item active">
-        <img src="陶斯除.jpg"
-             class="d-block w-100"
-             alt="桃司廚">
-        <div class="carousel-caption">
-            <h1>今天午餐吃什麼？</h1>
-            <p>客院附近<del>美食</del>(能吃的)推薦</p>
-            <a href="#food1" class="btn btn-food btn-lg">看看這間</a>
+        <!-- 分類篩選器 -->
+        <div class="filter-bar" id="filter-bar">
+          <button class="filter-chip active" data-category="all">全部 (8)</button>
+          <button class="filter-chip" data-category="咖啡甜點">咖啡甜點</button>
+          <button class="filter-chip" data-category="日常正餐">日常正餐</button>
+          <button class="filter-chip" data-category="聚餐推薦">聚餐推薦</button>
         </div>
+      </div>
+
+      <!-- 店家卡片列表（由 script.js 動態生成） -->
+      <div class="restaurant-list" id="restaurant-list"></div>
+    </aside>
+
+    <!-- 右側互動地圖 -->
+    <section class="map-wrapper">
+      <div id="map"></div>
+      <div class="map-legend">
+        <span class="campus-dot"></span> 陽明交大客家文化學院（六家校區）
+      </div>
+    </section>
+  </main>
+
+  <!-- 規劃理念與作業說明彈窗（方便老師或訪客查看） -->
+  <div class="modal-overlay" id="about-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="close-modal">&times;</button>
+      <span class="brand-badge">UI/UX &amp; GA4 PROJECT</span>
+      <h3>關於《客院食光》美食地圖</h3>
+      <p>本網站參考 <strong>Eater 38</strong> 編輯策展風格設計，針對陽明交通大學客家文化學院師生與竹北六家生活圈訪客打造。</p>
+      <ul>
+        <li><strong>雙欄空間連動設計：</strong>左側編號列表與右側地圖標記即時同步，降低尋找餐廳的認知負荷。</li>
+        <li><strong>消費者決策三要素：</strong>明確標示步行/騎車距離（理解力）、學生實訪亮點（可信度）與一鍵開啟導航按鈕（行動力 CTA）。</li>
+        <li><strong>數據驅動追蹤：</strong>全站埋設 Google Analytics 4 (GA4)，追蹤熱門店家點擊與 Google Maps 外連轉換率。</li>
+      </ul>
     </div>
+  </div>
 
-    <div class="carousel-item">
-        <img src="黑琵華.jpg"
-             class="d-block w-100"
-             alt="黑皮驊魯肉飯">
-        <div class="carousel-caption">
-            <h1>超有名滷肉飯</h1>
-            <p>真的超好吃...</p>
-            <a href="#food2" class="btn btn-food btn-lg">看看這間</a>
-        </div>
-    </div>
-
-    <div class="carousel-item">
-        <img src="小吉羊.jpg"
-             class="d-block w-100"
-             alt="小吉羊甜點">
-        <div class="carousel-caption">
-            <h1>下午茶時間</h1>
-            <p>每天都要犒賞自己</p>
-            <a href="#food3" class="btn btn-food btn-lg">看看這間</a>
-        </div>
-    </div>
-
-</div>
-
-
-        <button class="carousel-control-prev" type="button"
-                data-bs-target="#foodCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">上一張</span>
-        </button>
-
-        <button class="carousel-control-next" type="button"
-                data-bs-target="#foodCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">下一張</span>
-        </button>
-    </div>
-</header>
-
-
-<section class="page-section">
-    <div class="container text-center">
-        <h2 class="section-title">客院附近有什麼好吃的？</h2>
-        <p class="section-subtitle">
-            每天都在煩惱午餐要吃什麼？這裡有一些推薦
-        </p>
-
-        <div class="row g-3">
-            <div class="col-12 col-md-4">
-                <div class="p-4 bg-white rounded-4 h-100">
-                    <div class="fs-1">🍱</div>
-                    <h5 class="mt-2">享用豐盛午餐</h5>
-                    <p>吃飽了才有力氣上課</p>
-                </div>
-            </div>
-
-            <div class="col-12 col-md-4">
-                <div class="p-4 bg-white rounded-4 h-100">
-                    <div class="fs-1">💰</div>
-                    <h5 class="mt-2">學生不友善預算</h5>
-                    <p>竹北物價就很貴</p>
-                </div>
-            </div>
-
-            <div class="col-12 col-md-4">
-                <div class="p-4 bg-white rounded-4 h-100">
-                    <div class="fs-1">🧋</div>
-                    <h5 class="mt-2">下午茶也不能少</h5>
-                    <p>吃完正餐就是要吃甜點</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<section id="restaurants" class="page-section highlight-section">
-    <div class="container">
-        <h2 class="section-title">🍴 美食口袋名單</h2>
-        <p class="section-subtitle">已吃無數次的寶藏小店</p>
-
-        <div class="row g-4">
-
-            <div class="col-12 col-md-6 col-lg-4" id="food1">
-                <div class="card food-card">
-                    <img src="陶斯除門口.jpg">
-
-                    <div class="card-body d-flex flex-column">
-                        <span class="food-tag align-self-start">正餐推薦</span>
-                        <h5 class="card-title mt-3">桃司廚</h5>
-                        <p class="card-text">
-                            傳統鐵板燒結合創新早午餐，打造全新用餐體驗
-                        </p>
-                        <p class="price">參考預算：$100–250</p>
-
-                        <div class="mt-auto">
-                            <button class="btn btn-food w-100"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#foodModal"
-                                    data-food-detail="步行時間約12分，人多時上菜較慢，須預留足夠時間">
-                                查看美食小提醒
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-md-6 col-lg-4" id="food2">
-                <div class="card food-card">
-                    <img src="黑琵華標示.jpg">
-
-                    <div class="card-body d-flex flex-column">
-                        <span class="food-tag align-self-start">台式小吃</span>
-                        <h5 class="card-title mt-3">黑皮驊魯肉飯</h5>
-                        <p class="card-text">
-                            譽為新竹最強米其林滷肉飯、500碗魯肉飯，開立逾十年
-                        </p>
-                        <p class="price">參考預算：$1–200</p>
-
-                        <div class="mt-auto">
-                            <button class="btn btn-food w-100"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#foodModal"
-                                    data-food-detail="步行時間約13分，人潮眾多，需提早前往">
-                                查看美食小提醒
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-md-6 col-lg-4" id="food3">
-                <div class="card food-card">
-                    <img src="小吉羊圖標.png">
-                    <div class="card-body d-flex flex-column">
-                        <span class="food-tag align-self-start">下午茶</span>
-                        <h5 class="card-title mt-3">甜點與蛋糕</h5>
-                        <p class="card-text">
-                            使用台灣在地農產品，用心打造獨一無二的甜點體驗
-                        </p>
-                        <p class="price">參考預算：$1–200</p>
-
-                        <div class="mt-auto">
-                            <button class="btn btn-food w-100"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#foodModal"
-                                    data-food-detail="步行時間約5分，營業時間不定，建議在店家FB確認">
-                                查看美食小提醒
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-
-    </div>
-</section>
-
-
-<div class="modal fade" id="foodModal" tabindex="-1"
-     aria-labelledby="foodModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-
-            <div class="modal-header">
-                <h5 class="modal-title" id="foodModalLabel">美食小提醒</h5>
-                <button type="button" class="btn-close"
-                        data-bs-dismiss="modal" aria-label="關閉"></button>
-            </div>
-
-            <div class="modal-body">
-                <h5 id="modalFoodName">餐點名稱</h5>
-                <p id="modalFoodDetail">餐點介紹</p>
-                <hr>
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-food"
-                        data-bs-dismiss="modal">知道了</button>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-
-<section id="map" class="page-section">
-    <div class="container">
-        <h2 class="section-title">📍 美食探索地圖</h2>
-        <p class="section-subtitle">
-            從客院周邊開始，探索附近有哪些可以吃飯的地方。
-        </p>
-
-        <iframe
-        src="https://maps.google.com/maps?q=國立陽明交通大學六家校區&t=&z=16&ie=UTF8&iwloc=&output=embed"
-        width="100%"
-        height="450"
-        style="border:0;"
-        allowfullscreen=""
-        loading="lazy">
-        </iframe>
-
-        <div class="text-center mt-3">
-        <a class="btn btn-food"
-       href="https://www.google.com/maps/search/?api=1&query=陽明交通大學六家校區"
-       target="_blank" rel="noopener">
-        在 Google 地圖查看美食
-        </a>
-        </div>
-    </div>
-</section>
-
-
-<section id="faq" class="page-section highlight-section">
-    <div class="container">
-        <h2 class="section-title">❓ 常見問題</h2>
-
-        <div class="accordion" id="foodAccordion">
-
-            <div class="accordion-item">
-                <h2 class="accordion-header">
-                    <button class="accordion-button" type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#questionOne"
-                            aria-expanded="true"
-                            aria-controls="questionOne">
-                        Q1：還有其他推薦食物嗎？
-                    </button>
-                </h2>
-
-                <div id="questionOne"
-                     class="accordion-collapse collapse show"
-                     data-bs-parent="#foodAccordion">
-                    <div class="accordion-body">
-                        附近的認真拌麵、竹北黑、紅吱吱牛排也不錯
-                    </div>
-                </div>
-            </div>
-
-            <div class="accordion-item">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#questionTwo"
-                            aria-expanded="false"
-                            aria-controls="questionTwo">
-                        Q2：我沒錢了怎麼辦？
-                    </button>
-                </h2>
-
-                <div id="questionTwo"
-                     class="accordion-collapse collapse"
-                     data-bs-parent="#foodAccordion">
-                    <div class="accordion-body">
-                        步行十分鐘內也有711，破產好夥伴
-                    </div>
-                </div>
-            </div>
-
-
-        </div>
-    </div>
-</section>
-
-
-<section id="recommend" class="page-section">
-    <div class="container">
-        <h2 class="section-title">📝 推薦你的口袋美食</h2>
-        <p class="section-subtitle">
-            分享你知道的客院附近美食！
-        </p>
-
-        <div class="row justify-content-center">
-            <div class="col-12 col-md-9 col-lg-7">
-
-                <form id="recommendForm"
-                      class="bg-white p-4 p-md-5 rounded-4 shadow-sm">
-
-                 
-                    <div class="mb-3">
-                        <label for="restaurantName" class="form-label">店家名稱</label>
-                        <input type="text" class="form-control"
-                               id="restaurantName" name="restaurantName"
-                               placeholder="請輸入店家名稱" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="foodType" class="form-label">美食類型</label>
-                        <select class="form-select" id="foodType"
-                                name="foodType" required>
-                            <option value="" selected disabled>請選擇類型</option>
-                            <option>便當 / 簡餐</option>
-                            <option>麵食 / 小吃</option>
-                            <option>火鍋 / 正餐</option>
-                            <option>飲料 / 甜點</option>
-                            <option>其他</option>
-                        </select>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="foodPrice" class="form-label">大約價格</label>
-                        <select class="form-select" id="foodPrice"
-                                name="foodPrice" required>
-                            <option value="" selected disabled>請選擇預算</option>
-                            <option>50 元以下</option>
-                            <option>50–100 元</option>
-                            <option>101–200 元</option>
-                            <option>200 元以上</option>
-                        </select>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="foodComment" class="form-label">推薦原因</label>
-                        <textarea class="form-control"
-                                  id="foodComment" name="foodComment"
-                                  rows="4"
-                                  placeholder="例如：價格實惠、份量很多、離學校很近"></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn-food w-100">
-                        送出推薦
-                    </button>
-
-                    <div id="formMessage" class="mt-3"
-                         role="status" aria-live="polite"></div>
-
-                </form>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<footer>
-    <div class="container text-center">
-        <h5>客院附近能吃的食物</h5>
-        <p class="mb-1">我餓了</p>
-    </div>
-</footer>
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<script>
-    const foodModal = document.getElementById("foodModal");
-
-    foodModal.addEventListener("show.bs.modal", function (event) {
-        const button = event.relatedTarget;
-
-        document.getElementById("modalFoodName").textContent =
-            button.getAttribute("data-food-name");
-
-        document.getElementById("modalFoodDetail").textContent =
-            button.getAttribute("data-food-detail");
-    });
-
-    const recommendForm = document.getElementById("recommendForm");
-
-    recommendForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        const name = document.getElementById("studentName").value.trim();
-        const restaurant = document.getElementById("restaurantName").value.trim();
-
-        const alertBox = document.createElement("div");
-        alertBox.className = "alert alert-success mb-0";
-        alertBox.textContent =
-            "謝謝 " + name + "！你推薦的「" + restaurant +
-            "」已顯示送出成功，但資料尚未儲存。";
-
-        document.getElementById("formMessage").replaceChildren(alertBox);
-
-        recommendForm.reset();
-    });
-</script>
-
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
