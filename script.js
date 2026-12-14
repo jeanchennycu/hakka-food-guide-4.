@@ -271,3 +271,51 @@ modal.addEventListener('click', (e) => {
 
 // 初始載入全部店家
 renderRestaurants('all');
+// 8. 互動式開場封面控制（點擊情境卡片或進入按鈕後平滑收起並切換篩選）
+function enterMapExperience(selectedCategory = 'all') {
+  const heroEl = document.getElementById('landing-hero');
+  if (heroEl) {
+    heroEl.classList.add('hidden');
+  }
+
+  // 同步切換左側篩選按鈕狀態與地圖店家
+  document.querySelectorAll('.filter-chip').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-category') === selectedCategory);
+  });
+  renderRestaurants(selectedCategory);
+
+  // 確保 Leaflet 地圖在封面收起後重新計算尺寸並置中
+  setTimeout(() => {
+    map.invalidateSize();
+    map.setView([HAKKA_CAMPUS.lat, HAKKA_CAMPUS.lng], 16);
+  }, 400);
+
+  // GA4 追蹤使用者選擇的情境入口
+  if (typeof gtag === 'function') {
+    gtag('event', 'enter_map_from_hero', {
+      'event_category': 'engagement',
+      'event_label': selectedCategory
+    });
+  }
+}
+
+// 綁定三張情境卡片點擊事件
+document.querySelectorAll('.mood-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const preset = card.getAttribute('data-preset');
+    enterMapExperience(preset);
+  });
+});
+
+// 綁定「探索全部 8 間美食地圖」按鈕
+const enterAllBtn = document.getElementById('btn-enter-all');
+if (enterAllBtn) {
+  enterAllBtn.addEventListener('click', () => enterMapExperience('all'));
+}
+
+// 點擊頂部左上角 Logo 可隨時回到開場互動封面
+document.querySelector('.brand').style.cursor = 'pointer';
+document.querySelector('.brand').addEventListener('click', () => {
+  const heroEl = document.getElementById('landing-hero');
+  if (heroEl) heroEl.classList.remove('hidden');
+});
