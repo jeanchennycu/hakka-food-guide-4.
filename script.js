@@ -108,8 +108,8 @@ const restaurants = [
 // 3. 初始化地圖（使用 CartoDB Positron 淺色簡約底圖，呈現 Eater 編輯質感）
 const map = L.map('map').setView([HAKKA_CAMPUS.lat, HAKKA_CAMPUS.lng], 16);
 
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Specialty/World_Navigation_Charts/MapServer/tile/{z}/{y}/{x}', {
-  attribution: 'Tiles &copy; Esri',
+L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', {
+  attribution: '&copy; 內政部國土測繪中心',
   maxZoom: 19
 }).addTo(map);
 
