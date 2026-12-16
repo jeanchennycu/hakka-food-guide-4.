@@ -512,10 +512,19 @@ body {
     grid-template-columns: 1fr;
   }
 }
-/* ================= 全站套用俐方體 11 號 (Cubic 11) ================= */
+/* ================= 分區字體設定：開場俐方體 + 進入後粉圓體 ================= */
+
+/* 1. 進入地圖後的全站主體（包含導覽列、篩選鈕、餐廳卡片、地圖彈窗）全用「粉圓體」 */
 body, button, input, select, textarea,
-.hero-title, .cloud-title, .sidebar-header h2, .card-title-group h3, .brand h1,
+.sidebar-header h2, .card-title-group h3, .brand h1,
 .leaflet-container {
+  font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif !important;
+}
+
+/* 2. 一開始的「雲霧開場」與「今天下課吃什麼互動封面」全用「俐方體 11 號」 */
+.cloud-intro, .cloud-intro *,
+.landing-hero, .landing-hero *,
+.landing-hero button {
   font-family: 'Cubic 11', sans-serif !important;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
 }
