@@ -122,12 +122,18 @@ const restaurants = [
   }
 ];
 
-// 3. 初始化地圖（OSM 高細節純黑白版）
+// 3. 初始化地圖（Esri Light Gray 極簡無門牌雜誌風）
 const map = L.map('map').setView([HAKKA_CAMPUS.lat, HAKKA_CAMPUS.lng], 16);
 
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '&copy; OpenStreetMap contributors',
-  maxZoom: 19
+// 純淨底圖（只有道路、河流與公園輪廓，完全無文字雜訊）
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Tiles &copy; Esri',
+  maxZoom: 16
+}).addTo(map);
+
+// 僅加上極簡主要路名（若連路名都不想要，把下面這 3 行刪掉就是 100% 純無字幾何地圖！）
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+  maxZoom: 16
 }).addTo(map);
 // 標記陽明交大客家文化學院地標
 const campusIcon = L.divIcon({
