@@ -14,35 +14,35 @@ const restaurants = [
     category: "咖啡甜點",
     distance: "步行約 8 分鐘",
     price: "$$ ($150 - $300)",
-    address: "新竹縣竹北市文興路一段40號",
-    lat: 24.8087,
-    lng: 121.0335,
+    address: "新竹縣竹北市興隆路三段37巷8號",
+    lat: 24.809383,
+    lng: 121.022307,
     description: "溫馨木質調的社區質感咖啡館，提供香氣濃郁的自家烘焙手沖與每日限量手作甜點（招牌巴斯克乳酪），非常適合下課後靜心閱讀或整理報告。",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=小吉羊+新竹縣竹北市文興路一段40號"
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=小吉羊+新竹縣竹北市興隆路三段37巷8號"
   },
   {
     id: 2,
     name: "興利咖啡",
     category: "咖啡甜點",
-    distance: "步行約 6 分鐘",
+    distance: "步行約 3 分鐘",
     price: "$ ($100 - $220)",
-    address: "新竹縣竹北市嘉豐五路一段152號",
-    lat: 24.8099,
-    lng: 121.0358,
-    description: "藏身六家生活圈的實力派咖啡店，拿鐵奶泡綿密順口，店內現烤黑糖肉桂捲與烘焙點心香氣迷人，是早八上課前或午後提神的絕佳補給站。",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=興利咖啡+新竹縣竹北市嘉豐五路一段152號"
+    address: "新竹縣竹北市六家五路一段147號",
+    lat: 24.809309,
+    lng: 121.026158,
+    description: "就在客家學院旁六家五路上的實力派咖啡店，拿鐵奶泡綿密順口，店內現烤黑糖肉桂捲與烘焙點心香氣迷人，是早八上課前或午後提神的絕佳補給站。",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=興利咖啡+新竹縣竹北市六家五路一段147號"
   },
   {
     id: 3,
     name: "花院子",
     category: "咖啡甜點",
-    distance: "步行約 9 分鐘",
+    distance: "步行約 5 分鐘（園區內）",
     price: "$$ ($200 - $380)",
-    address: "新竹縣竹北市六家五路二段88號",
-    lat: 24.8065,
-    lng: 121.0412,
-    description: "被植栽與花草包圍的森林系庭院咖啡廳，自然採光極佳且空間寬敞，點一份現烤季節水果鬆餅搭配花果茶，宛如置身城市裡的秘密花園。",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=花院子+新竹縣竹北市六家五路二段88號"
+    address: "新竹縣竹北市六家五路一段1號",
+    lat: 24.812145,
+    lng: 121.022999,
+    description: "坐落於客家文化學院綠意園區內的森林系庭院咖啡廳，自然採光極佳且空間寬敞，點一份現烤季節水果鬆餅搭配花果茶，下課走路就能抵達的秘密花園。",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=花院子+新竹縣竹北市六家五路一段1號"
   },
 
   // ================= 日常正餐 (3間) =================
@@ -50,37 +50,37 @@ const restaurants = [
     id: 4,
     name: "桃司廚鐵板早午餐 竹北店",
     category: "日常正餐",
-    distance: "步行約 7 分鐘",
+    distance: "步行約 12 分鐘",
     price: "$ ($100 - $220)",
-    address: "新竹縣竹北市文興路一段188號",
-    lat: 24.8081,
-    lng: 121.0378,
+    address: "新竹縣竹北市成功八路285號",
+    lat: 24.816571,
+    lng: 121.022026,
     description: "主打現點現煎的鐵板料理與酥脆吐司，從早午餐一路供應到下午，內用環境乾淨明亮，是沒有早八或中午想吃豐盛一點的熱門去處。",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=桃司廚鐵板早午餐+竹北店"
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=桃司廚鐵板早午餐+新竹縣竹北市成功八路285號"
   },
   {
     id: 5,
     name: "黑皮驊魯肉飯 HAPPY-HWA",
     category: "日常正餐",
-    distance: "步行約 10 分鐘",
+    distance: "步行約 11 分鐘",
     price: "$ ($60 - $130)",
     address: "新竹縣竹北市嘉興路150號",
-    lat: 24.8128,
-    lng: 121.0322,
+    lat: 24.816675,
+    lng: 121.026788,
     description: "竹北在地人從小吃到大的經典滷肉飯名店！肥瘦比例恰到好處的膠質滷汁淋在粒粒分明的白飯上，再配一碗筍絲與貢丸湯就是最道地的滿足。",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=黑皮驊魯肉飯+竹北"
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=黑皮驊魯肉飯+新竹縣竹北市嘉興路150號"
   },
   {
     id: 6,
-    name: "Yumsem 宴先韓式紫菜包飯 얌샘김밥 竹北六家店",
+    name: "Yumsem 宴先韓式紫菜包飯 竹北六家店",
     category: "日常正餐",
-    distance: "步行約 5 分鐘",
+    distance: "步行約 4 分鐘",
     price: "$$ ($150 - $280)",
-    address: "新竹縣竹北市六家五路一段342號",
-    lat: 24.8058,
-    lng: 121.0369,
-    description: "離客家學院步行僅需 5 分鐘的韓國連鎖美食！紫菜包飯內餡飽滿紮實，還有起司辣炒年糕拉麵與石鍋拌飯可選，趕時間外帶回系館吃也超方便。",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Yumsem宴先韓式紫菜包飯+竹北六家店"
+    address: "新竹縣竹北市六家五路一段125號",
+    lat: 24.809829,
+    lng: 121.025426,
+    description: "離客家學院步行僅需 4 分鐘的韓國連鎖美食！紫菜包飯內餡飽滿紮實，還有起司辣炒年糕拉麵與石鍋拌飯可選，趕時間外帶回系館吃也超方便。",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Yumsem宴先韓式紫菜包飯+新竹縣竹北市六家五路一段125號"
   },
 
   // ================= 聚餐推薦 (3間) =================
@@ -88,37 +88,37 @@ const restaurants = [
     id: 7,
     name: "UNCLE RAY 串燒•牛飲•咖喱 竹北店",
     category: "聚餐推薦",
-    distance: "步行約 8 分鐘",
+    distance: "步行約 7 分鐘",
     price: "$$$ ($400 - $700)",
-    address: "新竹縣竹北市文興路一段212號",
-    lat: 24.8079,
-    lng: 121.0389,
+    address: "新竹縣竹北市文興路一段62號",
+    lat: 24.812289,
+    lng: 121.024856,
     description: "結合直火炭烤串燒與濃郁熟成咖哩的質感餐酒空間，氣氛熱絡放鬆，非常適合期末報告發表結束後，約實驗室同學一起大口吃肉暢聊。",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=UNCLE+RAY+串燒+竹北店"
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=UNCLE+RAY+串燒+新竹縣竹北市文興路一段62號"
   },
   {
     id: 8,
     name: "今鶴義式餐酒館（竹北店）",
     category: "聚餐推薦",
-    distance: "步行約 9 分鐘",
+    distance: "步行約 4 分鐘",
     price: "$$$ ($380 - $650)",
-    address: "新竹縣竹北市嘉豐五路二段118號",
-    lat: 24.8068,
-    lng: 121.0382,
+    address: "新竹縣竹北市嘉豐五路二段68號",
+    lat: 24.809882,
+    lng: 121.025951,
     description: "挑高寬敞的現代歐風裝潢，從炙燒干貝明太子義大利麵、松露燉飯到雲朵舒芙蕾一應俱全，是社團聚會、慶生與情侶約會的零失誤首選。",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=今鶴義式餐酒館+竹北店"
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=今鶴義式餐酒館+新竹縣竹北市嘉豐五路二段68號"
   },
   {
     id: 9,
     name: "Musha Musha 熟成咖哩 竹北店",
     category: "聚餐推薦",
-    distance: "步行約 7 分鐘",
+    distance: "步行約 10 分鐘",
     price: "$$ ($240 - $380)",
-    address: "新竹縣竹北市嘉豐六路一段102號",
-    lat: 24.8094,
-    lng: 121.0386,
+    address: "新竹縣竹北市成功十街112號",
+    lat: 24.815245,
+    lng: 121.022960,
     description: "歷經數十小時慢火熬煮與靜置熟成的深邃日式咖哩，搭配多汁厚實的手打漢堡排與滑嫩歐姆蛋，店內裝潢簡約有型，是下課後犒賞自己的熱門愛店。",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Musha+Musha+熟成咖哩+竹北店"
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Musha+Musha+熟成咖哩+新竹縣竹北市成功十街112號"
   }
 ];
 
