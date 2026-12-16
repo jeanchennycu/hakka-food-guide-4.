@@ -528,3 +528,7 @@ body, button, input, select, textarea,
   font-family: 'Cubic 11', sans-serif !important;
   letter-spacing: 0.8px;
 }
+/* 只將地圖底圖轉為簡潔黑白灰階，保留紅色圖釘與校徽原色 */
+.leaflet-tile-pane {
+  filter: grayscale(100%) contrast(105%) brightness(103%);
+}
