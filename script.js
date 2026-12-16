@@ -5,48 +5,44 @@ const HAKKA_CAMPUS = {
   lng: 121.0286
 };
 
-// 2. 預設竹北六家周邊 8 間精選店家資料
 // 2. 精選 9 間陽明交大客家文化學院周邊美食資料（咖啡甜點 3 間 + 日常正餐 3 間 + 聚餐推薦 3 間）
-const RESTAURANTS = [
+const restaurants = [
   // ================= 咖啡甜點 (3間) =================
   {
     id: 1,
     name: "小吉羊 Little Sheep",
     category: "咖啡甜點",
-    walkTime: "步行約 8 分鐘",
+    distance: "步行約 8 分鐘",
     price: "$$ ($150 - $300)",
     address: "新竹縣竹北市文興路一段40號",
     lat: 24.8087,
     lng: 121.0335,
-    tags: ["手沖咖啡", "手作甜點", "讀書放空"],
-    desc: "溫馨木質調的社區質感咖啡館，提供香氣濃郁的自家烘焙手沖與每日限量手作甜點，非常適合下課後靜心閱讀或整理報告。",
-    mustOrder: "招牌手作巴斯克乳酪、單品手沖咖啡"
+    description: "溫馨木質調的社區質感咖啡館，提供香氣濃郁的自家烘焙手沖與每日限量手作甜點（招牌巴斯克乳酪），非常適合下課後靜心閱讀或整理報告。",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=小吉羊+新竹縣竹北市文興路一段40號"
   },
   {
     id: 2,
     name: "興利咖啡",
     category: "咖啡甜點",
-    walkTime: "步行約 6 分鐘",
+    distance: "步行約 6 分鐘",
     price: "$ ($100 - $220)",
     address: "新竹縣竹北市嘉豐五路一段152號",
     lat: 24.8099,
     lng: 121.0358,
-    tags: ["高CP值咖啡", "肉桂捲", "外帶首選"],
-    desc: "藏身六家生活圈的實力派咖啡店，拿鐵奶泡綿密順口，店內現烤烘焙點心香氣迷人，是早八上課前或午後提神的絕佳補給站。",
-    mustOrder: "經典冰拿鐵、黑糖肉桂捲"
+    description: "藏身六家生活圈的實力派咖啡店，拿鐵奶泡綿密順口，店內現烤黑糖肉桂捲與烘焙點心香氣迷人，是早八上課前或午後提神的絕佳補給站。",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=興利咖啡+新竹縣竹北市嘉豐五路一段152號"
   },
   {
     id: 3,
     name: "花院子",
     category: "咖啡甜點",
-    walkTime: "步行約 9 分鐘",
+    distance: "步行約 9 分鐘",
     price: "$$ ($200 - $380)",
     address: "新竹縣竹北市六家五路二段88號",
     lat: 24.8065,
     lng: 121.0412,
-    tags: ["綠意庭院", "網美打卡", "下午茶"],
-    desc: "被植栽與花草包圍的森林系庭院咖啡廳，自然採光極佳且空間寬敞，點一份現烤鬆餅搭配花果茶，宛如置身城市裡的秘密花園。",
-    mustOrder: "季節水果鬆餅、玫瑰荔枝氣泡飲"
+    description: "被植栽與花草包圍的森林系庭院咖啡廳，自然採光極佳且空間寬敞，點一份現烤季節水果鬆餅搭配花果茶，宛如置身城市裡的秘密花園。",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=花院子+新竹縣竹北市六家五路二段88號"
   },
 
   // ================= 日常正餐 (3間) =================
@@ -54,40 +50,37 @@ const RESTAURANTS = [
     id: 4,
     name: "桃司廚鐵板早午餐 竹北店",
     category: "日常正餐",
-    walkTime: "步行約 7 分鐘",
+    distance: "步行約 7 分鐘",
     price: "$ ($100 - $220)",
     address: "新竹縣竹北市文興路一段188號",
     lat: 24.8081,
     lng: 121.0378,
-    tags: ["鐵板吐司", "早午餐", "份量十足"],
-    desc: "主打現點現煎的鐵板料理與酥脆吐司，從早午餐一路供應到下午，內用環境乾淨明亮，是沒有早八或中午想吃豐盛一點的熱門去處。",
-    mustOrder: "花生培根牛肉鐵板吐司、黃金酥脆蛋餅"
+    description: "主打現點現煎的鐵板料理與酥脆吐司，從早午餐一路供應到下午，內用環境乾淨明亮，是沒有早八或中午想吃豐盛一點的熱門去處。",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=桃司廚鐵板早午餐+竹北店"
   },
   {
     id: 5,
     name: "黑皮驊魯肉飯 HAPPY-HWA",
     category: "日常正餐",
-    walkTime: "步行約 10 分鐘",
+    distance: "步行約 10 分鐘",
     price: "$ ($60 - $130)",
     address: "新竹縣竹北市嘉興路150號",
     lat: 24.8128,
     lng: 121.0322,
-    tags: ["新竹名店", "銅板美食", "排隊小吃"],
-    desc: "竹北在地人從小吃到大的經典滷肉飯名店！肥瘦比例恰到好處的膠質滷汁淋在粒粒分明的白飯上，再配一碗筍絲與貢丸湯就是最道地的滿足。",
-    mustOrder: "招牌魯肉飯、蒜泥白肉、貢丸湯"
+    description: "竹北在地人從小吃到大的經典滷肉飯名店！肥瘦比例恰到好處的膠質滷汁淋在粒粒分明的白飯上，再配一碗筍絲與貢丸湯就是最道地的滿足。",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=黑皮驊魯肉飯+竹北"
   },
   {
     id: 6,
     name: "Yumsem 宴先韓式紫菜包飯 얌샘김밥 竹北六家店",
     category: "日常正餐",
-    walkTime: "步行約 5 分鐘",
+    distance: "步行約 5 分鐘",
     price: "$$ ($150 - $280)",
     address: "新竹縣竹北市六家五路一段342號",
     lat: 24.8058,
     lng: 121.0369,
-    tags: ["正宗韓式", "距離最近", "清爽無負擔"],
-    desc: "離客家學院步行僅需 5 分鐘的韓國連鎖美食！紫菜包飯內餡飽滿紮實、色彩繽紛，還有辣炒年糕與石鍋拌飯可選，趕時間外帶回系館吃也超方便。",
-    mustOrder: "炸蝦紫菜包飯、起司辣炒年糕拉麵"
+    description: "離客家學院步行僅需 5 分鐘的韓國連鎖美食！紫菜包飯內餡飽滿紮實，還有起司辣炒年糕拉麵與石鍋拌飯可選，趕時間外帶回系館吃也超方便。",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Yumsem宴先韓式紫菜包飯+竹北六家店"
   },
 
   // ================= 聚餐推薦 (3間) =================
@@ -95,44 +88,41 @@ const RESTAURANTS = [
     id: 7,
     name: "UNCLE RAY 串燒•牛飲•咖喱 竹北店",
     category: "聚餐推薦",
-    walkTime: "步行約 8 分鐘",
+    distance: "步行約 8 分鐘",
     price: "$$$ ($400 - $700)",
     address: "新竹縣竹北市文興路一段212號",
     lat: 24.8079,
     lng: 121.0389,
-    tags: ["炭火串燒", "深夜食堂", "慶功小酌"],
-    desc: "結合直火炭烤串燒與濃郁熟成咖哩的質感餐酒空間，氣氛熱絡放鬆，非常適合期末報告發表結束後，約實驗室同學一起大口吃肉暢聊。",
-    mustOrder: "明太子雞肉串、厚切牛舌、招牌香料咖哩"
+    description: "結合直火炭烤串燒與濃郁熟成咖哩的質感餐酒空間，氣氛熱絡放鬆，非常適合期末報告發表結束後，約實驗室同學一起大口吃肉暢聊。",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=UNCLE+RAY+串燒+竹北店"
   },
   {
     id: 8,
     name: "今鶴義式餐酒館（竹北店）",
     category: "聚餐推薦",
-    walkTime: "步行約 9 分鐘",
+    distance: "步行約 9 分鐘",
     price: "$$$ ($380 - $650)",
     address: "新竹縣竹北市嘉豐五路二段118號",
     lat: 24.8068,
     lng: 121.0382,
-    tags: ["義式料理", "舒芙蕾鬆餅", "氣氛聚餐"],
-    desc: "挑高寬敞的現代歐風裝潢，從明太子義大利麵、松露燉飯到入口即化的雲朵舒芙蕾一應俱全，是社團聚會、慶生與情侶約會的零失誤首選。",
-    mustOrder: "炙燒干貝明太子義大利麵、宇治抹茶舒芙蕾"
+    description: "挑高寬敞的現代歐風裝潢，從炙燒干貝明太子義大利麵、松露燉飯到雲朵舒芙蕾一應俱全，是社團聚會、慶生與情侶約會的零失誤首選。",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=今鶴義式餐酒館+竹北店"
   },
   {
     id: 9,
     name: "Musha Musha 熟成咖哩 竹北店",
     category: "聚餐推薦",
-    walkTime: "步行約 7 分鐘",
+    distance: "步行約 7 分鐘",
     price: "$$ ($240 - $380)",
     address: "新竹縣竹北市嘉豐六路一段102號",
     lat: 24.8094,
     lng: 121.0386,
-    tags: ["日式熟成咖哩", "文青質感", "漢堡排"],
-    desc: "歷經數十小時慢火熬煮與靜置熟成的深邃日式咖哩，搭配多汁厚實的手打漢堡排與滑嫩歐姆蛋，店內裝潢簡約有型，是下課後犒賞自己的熱門愛店。",
-    mustOrder: "手打漢堡排熟成咖哩、炙燒起司歐姆蛋咖哩"
+    description: "歷經數十小時慢火熬煮與靜置熟成的深邃日式咖哩，搭配多汁厚實的手打漢堡排與滑嫩歐姆蛋，店內裝潢簡約有型，是下課後犒賞自己的熱門愛店。",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Musha+Musha+熟成咖哩+竹北店"
   }
 ];
 
-// 3. 初始化地圖（使用 CartoDB Positron 淺色簡約底圖，呈現 Eater 編輯質感）
+// 3. 初始化地圖（Esri 現代酷黑暗夜版）
 const map = L.map('map').setView([HAKKA_CAMPUS.lat, HAKKA_CAMPUS.lng], 16);
 
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
@@ -140,7 +130,6 @@ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_D
   maxZoom: 16
 }).addTo(map);
 
-// 加上銀白色街道與地標文字（選用，不加就是純黑極簡風）
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
   maxZoom: 16
 }).addTo(map);
@@ -184,7 +173,7 @@ function renderRestaurants(category = 'all') {
     const marker = L.marker([item.lat, item.lng], { icon: pinIcon })
       .addTo(map)
       .bindPopup(`
-        <div style="font-family:'Noto Sans TC',sans-serif;min-width:180px;">
+        <div style="min-width:180px;">
           <strong style="font-size:15px;color:#d9232e;">${item.id}. ${item.name}</strong><br>
           <span style="font-size:12px;color:#666;">${item.distance}</span><br>
           <a href="${item.mapUrl}" target="_blank" style="display:inline-block;margin-top:6px;color:#d9232e;font-weight:700;font-size:12px;">開啟 Google 地圖導航 →</a>
@@ -274,7 +263,7 @@ document.querySelectorAll('.filter-chip').forEach(btn => {
   });
 });
 
-// 6. GA4 自訂事件追蹤（追蹤使用者點擊導航按鈕的轉換行為）
+// 6. GA4 自訂事件追蹤
 function trackNavClick(restaurantName) {
   if (typeof gtag === 'function') {
     gtag('event', 'click_google_maps', {
@@ -286,38 +275,38 @@ function trackNavClick(restaurantName) {
 
 // 7. 「規劃理念與報告」彈窗控制
 const modal = document.getElementById('about-modal');
-document.getElementById('btn-about-modal').addEventListener('click', () => {
-  modal.classList.add('open');
-});
-document.getElementById('close-modal').addEventListener('click', () => {
-  modal.classList.remove('open');
-});
-modal.addEventListener('click', (e) => {
-  if (e.target === modal) modal.classList.remove('open');
-});
+if (modal && document.getElementById('btn-about-modal')) {
+  document.getElementById('btn-about-modal').addEventListener('click', () => {
+    modal.classList.add('open');
+  });
+  document.getElementById('close-modal').addEventListener('click', () => {
+    modal.classList.remove('open');
+  });
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+}
 
 // 初始載入全部店家
 renderRestaurants('all');
-// 8. 互動式開場封面控制（點擊情境卡片或進入按鈕後平滑收起並切換篩選）
+
+// 8. 互動式開場封面控制
 function enterMapExperience(selectedCategory = 'all') {
   const heroEl = document.getElementById('landing-hero');
   if (heroEl) {
     heroEl.classList.add('hidden');
   }
 
-  // 同步切換左側篩選按鈕狀態與地圖店家
   document.querySelectorAll('.filter-chip').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-category') === selectedCategory);
   });
   renderRestaurants(selectedCategory);
 
-  // 確保 Leaflet 地圖在封面收起後重新計算尺寸並置中
   setTimeout(() => {
     map.invalidateSize();
     map.setView([HAKKA_CAMPUS.lat, HAKKA_CAMPUS.lng], 16);
   }, 400);
 
-  // GA4 追蹤使用者選擇的情境入口
   if (typeof gtag === 'function') {
     gtag('event', 'enter_map_from_hero', {
       'event_category': 'engagement',
@@ -326,7 +315,6 @@ function enterMapExperience(selectedCategory = 'all') {
   }
 }
 
-// 綁定三張情境卡片點擊事件
 document.querySelectorAll('.mood-card').forEach(card => {
   card.addEventListener('click', () => {
     const preset = card.getAttribute('data-preset');
@@ -334,15 +322,30 @@ document.querySelectorAll('.mood-card').forEach(card => {
   });
 });
 
-// 綁定「探索全部 8 間美食地圖」按鈕
 const enterAllBtn = document.getElementById('btn-enter-all');
 if (enterAllBtn) {
   enterAllBtn.addEventListener('click', () => enterMapExperience('all'));
 }
 
-// 點擊頂部左上角 Logo 可隨時回到開場互動封面
-document.querySelector('.brand').style.cursor = 'pointer';
-document.querySelector('.brand').addEventListener('click', () => {
-  const heroEl = document.getElementById('landing-hero');
-  if (heroEl) heroEl.classList.remove('hidden');
+const brandEl = document.querySelector('.brand');
+if (brandEl) {
+  brandEl.style.cursor = 'pointer';
+  brandEl.addEventListener('click', () => {
+    const heroEl = document.getElementById('landing-hero');
+    if (heroEl) heroEl.classList.remove('hidden');
+  });
+}
+
+// 9. 開場雲霧散開動畫控制
+window.addEventListener('load', () => {
+  const cloudIntro = document.getElementById('cloud-intro');
+  if (cloudIntro) {
+    setTimeout(() => {
+      cloudIntro.classList.add('disperse');
+    }, 400);
+
+    setTimeout(() => {
+      cloudIntro.remove();
+    }, 3000);
+  }
 });
