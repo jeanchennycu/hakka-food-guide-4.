@@ -122,13 +122,16 @@ const restaurants = [
   }
 ];
 
-// 3. 初始化地圖（CartoDB Positron 簡潔黑白雜誌風）
+// 3. 初始化地圖（Esri Light Gray 簡潔灰白雜誌風）
 const map = L.map('map').setView([HAKKA_CAMPUS.lat, HAKKA_CAMPUS.lng], 16);
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-  subdomains: 'abcd',
-  maxZoom: 19
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Tiles &copy; Esri',
+  maxZoom: 16
+}).addTo(map);
+
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+  maxZoom: 16
 }).addTo(map);
 // 標記陽明交大客家文化學院地標
 const campusIcon = L.divIcon({
