@@ -512,3 +512,10 @@ body {
     grid-template-columns: 1fr;
   }
 }
+/* ================= 全站套用俐方體 11 號 (Cubic 11) ================= */
+body, button, input, select, textarea,
+.hero-title, .cloud-title, .sidebar-header h2, .card-title-group h3, .brand h1,
+.leaflet-container {
+  font-family: 'Cubic 11', sans-serif !important;
+  letter-spacing: 0.5px;
+}
