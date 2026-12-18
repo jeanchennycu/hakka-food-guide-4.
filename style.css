@@ -724,3 +724,26 @@ body, button, input, select, textarea,
   background: #0d1b28 !important;
   transform: scale(1.2);
 }
+
+/* ================= 報刊編輯風字體設定 ================= */
+/* 側欄內文、標籤、地址、篩選按鈕使用俐落黑體 */
+.sidebar,
+.restaurant-card,
+.filter-chip,
+.tag-pill,
+.cta-link {
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 餐廳店名與側欄主標題使用優雅襯線體（明體） */
+.card-title-group h3,
+.sidebar-header h2 {
+  font-family: 'Noto Serif TC', Georgia, serif;
+  letter-spacing: 0.03em;
+}
+
+/* 店名稍微加大、加粗，做出參考圖的報刊標題層次 */
+.card-title-group h3 {
+  font-weight: 700;
+  font-size: 19px;
+}
