@@ -274,20 +274,55 @@ function trackNavClick(restaurantName) {
   }
 }
 
-// 7. 「規劃理念與報告」彈窗控制
+// 7. 「你的推薦」小問卷彈窗控制
 const modal = document.getElementById('about-modal');
+const recForm = document.getElementById('recommend-form');
+const recThanks = document.getElementById('recommend-thanks');
+const btnRecDone = document.getElementById('btn-rec-done');
+
 if (modal && document.getElementById('btn-about-modal')) {
   document.getElementById('btn-about-modal').addEventListener('click', () => {
+    // 每次打開時重置回表單畫面
+    if (recForm) recForm.style.display = 'flex';
+    if (recThanks) recThanks.style.display = 'none';
     modal.classList.add('open');
   });
+
   document.getElementById('close-modal').addEventListener('click', () => {
     modal.classList.remove('open');
   });
+
   modal.addEventListener('click', (e) => {
     if (e.target === modal) modal.classList.remove('open');
   });
 }
 
+// 處理問卷送出
+if (recForm) {
+  recForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const recName = document.getElementById('rec-name').value;
+    const recCategory = document.getElementById('rec-category').value;
+
+    // GA4 追蹤誰推薦了什麼餐廳
+    if (typeof gtag === 'function') {
+      gtag('event', 'submit_recommendation', {
+        'event_category': 'engagement',
+        'event_label': `${recCategory} - ${recName}`
+      });
+    }
+
+    recForm.style.display = 'none';
+    recThanks.style.display = 'block';
+    recForm.reset();
+  });
+}
+
+if (btnRecDone) {
+  btnRecDone.addEventListener('click', () => {
+    modal.classList.remove('open');
+  });
+}
 // 初始載入全部店家
 renderRestaurants('all');
 
