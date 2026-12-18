@@ -39,17 +39,22 @@
 
   <!-- 「我不餓」內嵌影片畫面（完整播放） -->
   <section class="video-overlay" id="video-overlay">
+    <!-- 「我不餓」內嵌影片畫面（Streamable 無廣告播放） -->
+  <section class="video-overlay" id="video-overlay">
     <div class="video-content">
       <h2 class="video-title">那先看個影片放鬆一下吧</h2>
       <div class="video-wrapper">
-        <video
-          id="not-hungry-video"
-          src="video.mp4"
-          controls
-          muted
-          playsinline>
-          你的瀏覽器不支援 HTML5 影片播放。
-        </video>
+        <div style="position:relative; width:100%; height:0px; padding-bottom:56.250%">
+          <iframe
+            id="not-hungry-video"
+            data-src="https://streamable.com/e/fbt3j0?autoplay=1"
+            allow="fullscreen; autoplay"
+            allowfullscreen
+            height="100%"
+            width="100%"
+            style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden;">
+          </iframe>
+        </div>
       </div>
       <button class="enter-map-btn" id="btn-actually-hungry">我其實餓了 →</button>
     </div>
