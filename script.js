@@ -327,37 +327,7 @@ if (btnRecDone) {
 renderRestaurants('all');
 
 // 8. 互動式開場封面與「我不餓」影片切換控制
-function enterMapExperience(selectedCategory = 'all') {
-  const heroEl = document.getElementById('landing-hero');
-  if (heroEl) {
-    heroEl.classList.add('hidden');
-  }
-
-  document.querySelectorAll('.filter-chip').forEach(btn => {
-    btn.classList.toggle('active', btn.getAttribute('data-category') === selectedCategory);
-  });
-  renderRestaurants(selectedCategory);
-
-  setTimeout(() => {
-    map.invalidateSize();
-    map.setView([HAKKA_CAMPUS.lat, HAKKA_CAMPUS.lng], 16);
-  }, 400);
-
-  if (typeof gtag === 'function') {
-    gtag('event', 'enter_map_from_hero', {
-      'event_category': 'engagement',
-      'event_label': selectedCategory
-    });
-  }
-}
-
-// 「我餓了」：直接進入全部美食地圖
-const btnHungry = document.getElementById('btn-hungry');
-if (btnHungry) {
-  btnHungry.addEventListener('click', () => enterMapExperience('all'));
-}
-
-// 「我不餓」：切換到影片畫面並從頭自動完整播放
+// 「我不餓」：切換到影片畫面並自動播放 YouTube
 const btnNotHungry = document.getElementById('btn-not-hungry');
 const videoOverlay = document.getElementById('video-overlay');
 const videoEl = document.getElementById('not-hungry-video');
@@ -368,11 +338,8 @@ if (btnNotHungry && videoOverlay) {
     if (heroEl) heroEl.classList.add('hidden');
     videoOverlay.classList.add('open');
 
-    if (videoEl) {
-      videoEl.currentTime = 0;
-      videoEl.play().catch(() => {
-        // 若瀏覽器阻擋自動播放，使用者仍可手動點擊播放鍵
-      });
+    if (videoEl && videoEl.dataset.src) {
+      videoEl.src = videoEl.dataset.src;
     }
 
     if (typeof gtag === 'function') {
@@ -383,19 +350,17 @@ if (btnNotHungry && videoOverlay) {
   });
 }
 
-// 影片頁面的「我其實餓了」：暫停影片並跳轉至美食地圖
+// 影片頁面的「我其實餓了」：清空 src 徹底停止影片並跳轉至美食地圖
 const btnActuallyHungry = document.getElementById('btn-actually-hungry');
 if (btnActuallyHungry && videoOverlay) {
   btnActuallyHungry.addEventListener('click', () => {
     videoOverlay.classList.remove('open');
     if (videoEl) {
-      videoEl.pause();
-      videoEl.currentTime = 0;
+      videoEl.src = '';
     }
     enterMapExperience('all');
   });
 }
-
 // 點擊左上角品牌 Logo 可回到開場封面
 const brandEl = document.querySelector('.brand');
 if (brandEl) {
