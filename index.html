@@ -25,9 +25,9 @@
   <!-- 互動式開場封面 (Landing Hero) -->
   <section class="landing-hero" id="landing-hero">
     <div class="hero-content">
-      <span class="hero-tag">NYCU HAKKA CAMPUS・竹北六家生活圈</span>
-      <h2 class="hero-title">今天想吃什麼嗎？</h2>
-      <p class="hero-subtitle">告訴我你現在的狀態，決定接下來要去哪裡。</p>
+      <span class="hero-tag">NYCU HAKKA CAMPUS</span>
+      <h2 class="hero-title">中午要吃什麼？</h2>
+      <p class="hero-subtitle">餓了嗎？</p>
 
       <!-- 兩個主選項按鈕 -->
       <div class="hero-choice-grid">
@@ -40,7 +40,7 @@
   <!-- 「我不餓」內嵌影片畫面（完整播放） -->
   <section class="video-overlay" id="video-overlay">
     <div class="video-content">
-      <h2 class="video-title">那先看個影片放鬆一下吧</h2>
+      <h2 class="video-title">現在餓了嗎？</h2>
       <div class="video-wrapper">
         <div style="position:relative; width:100%; height:0px; padding-bottom:56.250%">
           <iframe
@@ -62,7 +62,6 @@
   <header class="navbar">
     <div class="brand">
       <span class="brand-badge">NYCU HAKKA</span>
-      <h1>客院食光 <span>六家校區美食指南</span></h1>
     </div>
     <nav class="nav-links">
       <button class="nav-btn active" id="btn-map-view">美食地圖</button>
@@ -74,9 +73,8 @@
   <main class="main-container">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <p class="eyebrow">UPDATED 2026・竹北六家生活圈</p>
-        <h2>陽明交大客家學院周邊 9 間必吃精選</h2>
-        <p class="subtitle">從課間快速午餐、園區森林咖啡廳到期末聚餐料理，點擊卡片即可在地圖定位與導航。</p>
+        <p class="eyebrow">NYCU HAKKA CAMPUS</p>
+        <h2>9間推薦</h2>
 
         <!-- 分類篩選器 -->
         <div class="filter-bar" id="filter-bar">
@@ -106,7 +104,7 @@
       <button class="modal-close" id="close-modal">&times;</button>
       <span class="brand-badge">RECOMMENDATION</span>
       <h3>分享你的私房美食！</h3>
-      <p>客院附近還有哪些你超愛的口袋名單？填寫下方小問卷，讓這份美食地圖越來越豐富。</p>
+      <p>客院附近還有哪些你超愛的口袋名單？填寫下方問卷，告訴我。</p>
 
       <form class="recommend-form" id="recommend-form">
         <div class="form-group">
@@ -125,7 +123,7 @@
 
         <div class="form-group">
           <label for="rec-reason">推薦理由 / 必點菜色 *</label>
-          <textarea id="rec-reason" rows="3" placeholder="告訴大家這間店哪裡好吃、CP 值如何..." required></textarea>
+          <textarea id="rec-reason" rows="3" placeholder="有什麼必點菜色嗎？cp值如何？" required></textarea>
         </div>
 
         <button type="submit" class="submit-rec-btn">送出推薦</button>
@@ -134,7 +132,6 @@
       <!-- 送出後的感謝提示（預設隱藏） -->
       <div class="recommend-thanks" id="recommend-thanks" style="display: none;">
         <p><strong>收到你的推薦囉！感謝分享 ☕</strong></p>
-        <p style="margin-top: 6px; font-size: 13px;">我們會盡快去探店，把它加入《客院食光》地圖中。</p>
         <button type="button" class="submit-rec-btn" id="btn-rec-done" style="margin-top: 16px;">返回地圖</button>
       </div>
     </div>
