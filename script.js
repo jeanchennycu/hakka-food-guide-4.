@@ -358,7 +358,7 @@ if (btnHungry) {
   btnHungry.addEventListener('click', () => enterMapExperience('all'));
 }
 
-// 「我不餓」：切換到影片畫面並從頭自動完整播放
+// 「我不餓」：切換到影片畫面並載入播放 Streamable
 const btnNotHungry = document.getElementById('btn-not-hungry');
 const videoOverlay = document.getElementById('video-overlay');
 const videoEl = document.getElementById('not-hungry-video');
@@ -369,11 +369,8 @@ if (btnNotHungry && videoOverlay) {
     if (heroEl) heroEl.classList.add('hidden');
     videoOverlay.classList.add('open');
 
-    if (videoEl) {
-      videoEl.currentTime = 0;
-      videoEl.play().catch(() => {
-        // 若瀏覽器阻擋自動播放，使用者仍可手動點擊播放鍵
-      });
+    if (videoEl && videoEl.dataset.src) {
+      videoEl.src = videoEl.dataset.src;
     }
 
     if (typeof gtag === 'function') {
@@ -384,14 +381,13 @@ if (btnNotHungry && videoOverlay) {
   });
 }
 
-// 影片頁面的「我其實餓了」：暫停影片並跳轉至美食地圖
+// 影片頁面的「我其實餓了」：清空 src 徹底停止影片與聲音，並跳轉至美食地圖
 const btnActuallyHungry = document.getElementById('btn-actually-hungry');
 if (btnActuallyHungry && videoOverlay) {
   btnActuallyHungry.addEventListener('click', () => {
     videoOverlay.classList.remove('open');
     if (videoEl) {
-      videoEl.pause();
-      videoEl.currentTime = 0;
+      videoEl.src = '';
     }
     enterMapExperience('all');
   });
