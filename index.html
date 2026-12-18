@@ -39,20 +39,18 @@
 
   <!-- 「我不餓」內嵌影片畫面（完整播放） -->
   <section class="video-overlay" id="video-overlay">
-    <div class="video-content">
-      <h2 class="video-title">那先看個影片放鬆一下吧</h2>
-      <div class="video-wrapper">
-        <!-- 請將你的完整影片命名為 video.mp4 並放在同一個資料夾中 -->
-        <video
-          id="not-hungry-video"
-          src="video.mp4"
-          controls
-          muted
-          playsinline>
-          你的瀏覽器不支援 HTML5 影片播放。
-        </video>
-      </div>
-      <button class="enter-map-btn" id="btn-actually-hungry">我其實餓了 →</button>
+    <div class="video-wrapper">
+    <iframe
+    id="not-hungry-video"
+    data-src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&rel=0"
+    title="Rick Astley - Never Gonna Give You Up"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+    style="width: 100%; aspect-ratio: 16 / 9; border: 0; display: block;">
+    </iframe>
+    </div>      
+    <button class="enter-map-btn" id="btn-actually-hungry">我其實餓了 →</button>
     </div>
   </section>
 
