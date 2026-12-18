@@ -611,3 +611,69 @@ body {
     display: none;
   }
 }
+/* ================= 「你的推薦」問卷表單樣式 ================= */
+.recommend-form {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--warm-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--warm-line);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--warm-primary);
+}
+
+.submit-rec-btn {
+  background: var(--warm-primary);
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.submit-rec-btn:hover {
+  background: var(--warm-primary-hover);
+  transform: translateY(-1px);
+}
+
+.recommend-thanks {
+  margin-top: 20px;
+  padding: 20px;
+  background: var(--warm-soft);
+  border-radius: 8px;
+  text-align: center;
+  color: var(--warm-dark);
+}
