@@ -39,16 +39,21 @@
 
   <!-- 「我不餓」內嵌影片畫面（完整播放） -->
   <section class="video-overlay" id="video-overlay">
-  <div class="video-wrapper">
-  <video
-    id="not-hungry-video"
-    src="video.mp4"
-    controls
-    muted
-    playsinline>
-    你的瀏覽器不支援 HTML5 影片播放。
-  </video>
-  </div>
+    <div class="video-content">
+      <h2 class="video-title">那先看個影片放鬆一下吧</h2>
+      <div class="video-wrapper">
+        <video
+          id="not-hungry-video"
+          src="video.mp4"
+          controls
+          muted
+          playsinline>
+          你的瀏覽器不支援 HTML5 影片播放。
+        </video>
+      </div>
+      <button class="enter-map-btn" id="btn-actually-hungry">我其實餓了 →</button>
+    </div>
+  </section>
 
   <!-- 頂部導覽列 -->
   <header class="navbar">
@@ -92,46 +97,47 @@
     </section>
   </main>
 
- <!-- 「你的推薦」小問卷彈窗 -->
-<div class="modal-overlay" id="about-modal">
-  <div class="modal-card">
-    <button class="modal-close" id="close-modal">&times;</button>
-    <span class="brand-badge">RECOMMENDATION</span>
-    <h3>分享你的私房美食！</h3>
-    <p>客院附近還有哪些你超愛的口袋名單？填寫下方小問卷，讓這份美食地圖越來越豐富。</p>
+  <!-- 「你的推薦」小問卷彈窗 -->
+  <div class="modal-overlay" id="about-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="close-modal">&times;</button>
+      <span class="brand-badge">RECOMMENDATION</span>
+      <h3>分享你的私房美食！</h3>
+      <p>客院附近還有哪些你超愛的口袋名單？填寫下方小問卷，讓這份美食地圖越來越豐富。</p>
 
-    <form class="recommend-form" id="recommend-form">
-      <div class="form-group">
-        <label for="rec-name">餐廳名稱 *</label>
-        <input type="text" id="rec-name" placeholder="例如：六家某巷口麵攤" required />
+      <form class="recommend-form" id="recommend-form">
+        <div class="form-group">
+          <label for="rec-name">餐廳名稱 *</label>
+          <input type="text" id="rec-name" placeholder="例如：六家某巷口麵攤" required />
+        </div>
+
+        <div class="form-group">
+          <label for="rec-category">分類 *</label>
+          <select id="rec-category" required>
+            <option value="咖啡甜點">咖啡甜點</option>
+            <option value="日常正餐">日常正餐</option>
+            <option value="聚餐推薦">聚餐推薦</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="rec-reason">推薦理由 / 必點菜色 *</label>
+          <textarea id="rec-reason" rows="3" placeholder="告訴大家這間店哪裡好吃、CP 值如何..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-rec-btn">送出推薦</button>
+      </form>
+
+      <!-- 送出後的感謝提示（預設隱藏） -->
+      <div class="recommend-thanks" id="recommend-thanks" style="display: none;">
+        <p><strong>收到你的推薦囉！感謝分享 ☕</strong></p>
+        <p style="margin-top: 6px; font-size: 13px;">我們會盡快去探店，把它加入《客院食光》地圖中。</p>
+        <button type="button" class="submit-rec-btn" id="btn-rec-done" style="margin-top: 16px;">返回地圖</button>
       </div>
-
-      <div class="form-group">
-        <label for="rec-category">分類 *</label>
-        <select id="rec-category" required>
-          <option value="咖啡甜點">咖啡甜點</option>
-          <option value="日常正餐">日常正餐</option>
-          <option value="聚餐推薦">聚餐推薦</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="rec-reason">推薦理由 / 必點菜色 *</label>
-        <textarea id="rec-reason" rows="3" placeholder="告訴大家這間店哪裡好吃、CP 值如何..." required></textarea>
-      </div>
-
-      <button type="submit" class="submit-rec-btn">送出推薦</button>
-    </form>
-
-    <!-- 送出後的感謝提示（預設隱藏） -->
-    <div class="recommend-thanks" id="recommend-thanks" style="display: none;">
-      <p><strong>收到你的推薦囉！感謝分享 ☕</strong></p>
-      <p style="margin-top: 6px; font-size: 13px;">我們會盡快去探店，把它加入《客院食光》地圖中。</p>
-      <button type="button" class="submit-rec-btn" id="btn-rec-done" style="margin-top: 16px;">返回地圖</button>
     </div>
   </div>
-</div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
