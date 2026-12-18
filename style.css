@@ -528,3 +528,199 @@ body, button, input, select, textarea,
   font-family: 'Cubic 11', sans-serif !important;
   letter-spacing: 0.8px;
 }
+
+/* ================= 參考「報刊編輯風」側欄改造（深藍主題） ================= */
+:root {
+  --theme-navy: #15283a;       /* 主題深藍 */
+  --theme-navy-mid: #24405a;   /* 標籤/次要深藍 */
+  --theme-navy-light: #e8eef3; /* 選中/懸停極淺藍灰底 */
+  --theme-line: #e2e6ea;       /* 細分隔線 */
+}
+
+/* 1. 側欄整體：乾淨白底 */
+.sidebar {
+  background: #ffffff;
+  border-right: 1px solid var(--theme-line);
+}
+
+/* 2. 側欄頂部標題區：深海軍藍滿版色塊 */
+.sidebar-header {
+  background: var(--theme-navy);
+  color: #ffffff;
+  padding: 24px 20px 18px;
+  border-bottom: none;
+}
+
+.sidebar-header .eyebrow {
+  color: #93b0cb;
+  letter-spacing: 0.12em;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.sidebar-header h2 {
+  color: #ffffff;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+
+.sidebar-header .subtitle {
+  color: #cbd7e3;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+/* 3. 分類篩選按鈕：深藍底上的極簡膠囊 */
+.filter-bar {
+  gap: 8px;
+}
+
+.filter-chip {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.filter-chip:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.filter-chip.active {
+  background: #ffffff;
+  color: var(--theme-navy);
+  border-color: #ffffff;
+  font-weight: 700;
+}
+
+/* 4. 餐廳清單區：拿掉外圍縫隙，改用水平細線分隔 */
+.restaurant-list {
+  padding: 0;
+  gap: 0;
+  background: #ffffff;
+}
+
+/* 5. 單一餐廳項目：極簡無邊框、無陰影雜誌風 */
+.restaurant-card {
+  background: #ffffff;
+  border: none;
+  border-bottom: 1px solid var(--theme-line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 18px 20px;
+  margin: 0;
+  transition: background 0.18s ease;
+}
+
+.restaurant-card:hover {
+  background: #f6f8fa;
+  transform: none;
+  box-shadow: none;
+}
+
+.restaurant-card.active {
+  background: var(--theme-navy-light);
+  border-left: 4px solid var(--theme-navy);
+  padding-left: 16px;
+}
+
+/* 6. 標題與編號：改成精緻深藍小圓標 + 大字店名 */
+.card-top {
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.number-badge {
+  background: var(--theme-navy);
+  color: #ffffff;
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.card-title-group h3 {
+  color: var(--theme-navy);
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* 7. 分類與距離膠囊標籤（參考圖中的深色小膠囊） */
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #526270;
+}
+
+.tag-pill {
+  background: var(--theme-navy-mid);
+  color: #ffffff;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* 8. 內文介紹與地址 */
+.card-desc {
+  color: #4a5568;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 8px 0 10px;
+}
+
+.card-footer {
+  border-top: none;
+  padding-top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.address-text {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* 導航按鈕：改為深藍質感小連結 */
+.cta-link {
+  color: var(--theme-navy);
+  font-weight: 700;
+  font-size: 12px;
+  text-decoration: none;
+  border: 1px solid var(--theme-navy);
+  padding: 3px 10px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.cta-link:hover {
+  background: var(--theme-navy);
+  color: #ffffff;
+}
+
+/* 9. 右側地圖上的編號圖釘同步改成深藍色 */
+.custom-pin {
+  background: var(--theme-navy) !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 2px 6px rgba(21, 40, 58, 0.35) !important;
+}
+
+.custom-pin.highlight {
+  background: #0d1b28 !important;
+  transform: scale(1.2);
+}
