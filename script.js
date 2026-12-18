@@ -205,7 +205,7 @@ function renderRestaurants(category = 'all') {
       </div>
       <p class="card-desc">${item.description}</p>
       <div class="card-footer">
-        <span class="address-text">📍 ${item.address}</span>
+        <span class="address-text">⌖ ${item.address}</span>
         <a class="cta-link" href="${item.mapUrl}" target="_blank" rel="noopener" onclick="trackNavClick('${item.name}')">Google 導航</a>
       </div>
     `;
