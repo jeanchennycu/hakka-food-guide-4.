@@ -323,10 +323,41 @@ if (btnRecDone) {
     modal.classList.remove('open');
   });
 }
+
 // 初始載入全部店家
 renderRestaurants('all');
 
 // 8. 互動式開場封面與「我不餓」影片切換控制
+function enterMapExperience(selectedCategory = 'all') {
+  const heroEl = document.getElementById('landing-hero');
+  if (heroEl) {
+    heroEl.classList.add('hidden');
+  }
+
+  document.querySelectorAll('.filter-chip').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-category') === selectedCategory);
+  });
+  renderRestaurants(selectedCategory);
+
+  setTimeout(() => {
+    map.invalidateSize();
+    map.setView([HAKKA_CAMPUS.lat, HAKKA_CAMPUS.lng], 16);
+  }, 400);
+
+  if (typeof gtag === 'function') {
+    gtag('event', 'enter_map_from_hero', {
+      'event_category': 'engagement',
+      'event_label': selectedCategory
+    });
+  }
+}
+
+// 「我餓了」：直接進入全部美食地圖
+const btnHungry = document.getElementById('btn-hungry');
+if (btnHungry) {
+  btnHungry.addEventListener('click', () => enterMapExperience('all'));
+}
+
 // 「我不餓」：切換到影片畫面並從頭自動完整播放
 const btnNotHungry = document.getElementById('btn-not-hungry');
 const videoOverlay = document.getElementById('video-overlay');
@@ -365,6 +396,7 @@ if (btnActuallyHungry && videoOverlay) {
     enterMapExperience('all');
   });
 }
+
 // 點擊左上角品牌 Logo 可回到開場封面
 const brandEl = document.querySelector('.brand');
 if (brandEl) {
