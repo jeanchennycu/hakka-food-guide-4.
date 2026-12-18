@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>客院食光｜陽明交大客家文化學院周邊美食地圖</title>
 
-  <!-- Google tag (gtag.js) - 請將 G-XXXXXXXXXX 替換為你的 GA4 評估 ID -->
+  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PEG9YZHP0F"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -14,63 +14,48 @@
     gtag('config', 'G-PEG9YZHP0F');
   </script>
 
-  <!-- Google Fonts & Leaflet 地圖樣式 -->
-  <style>
-    @font-face {
-      font-family: 'Cubic 11';
-      src: url('https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff2') format('woff2'),
-           url('https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff') format('woff');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'jf-openhuninn';
-      src: url('https://cdn.jsdelivr.net/gh/justfont/open-huninn-font@master/font/jf-openhuninn-2.0.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-  </style>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts (統一思源黑體) & Leaflet 地圖樣式 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <!-- 互動式開場封面 (Landing Hero) -->
   <section class="landing-hero" id="landing-hero">
     <div class="hero-content">
       <span class="hero-tag">NYCU HAKKA CAMPUS・竹北六家生活圈</span>
-      <h2 class="hero-title">今天下課，在六家吃點什麼？</h2>
-      <p class="hero-subtitle">選一個你現在的用餐情境，直接為你篩選陽明交大客家學院周邊精選好店，或直接展開完整互動地圖。</p>
-      
-      <!-- 互動情境卡片按鈕 -->
-      <div class="mood-grid">
-        <button class="mood-card" data-preset="咖啡甜點">
-          <span class="mood-icon">☕</span>
-          <strong>課間放空・咖啡甜點</strong>
-          <span>新瓦屋老屋咖啡、人氣出爐麵包</span>
-        </button>
-        <button class="mood-card" data-preset="日常正餐">
-          <span class="mood-icon">🍲</span>
-          <strong>平日午餐・暖胃正餐</strong>
-          <span>步行 5 分鐘內的高 CP 值選擇</span>
-        </button>
-        <button class="mood-card" data-preset="聚餐推薦">
-          <span class="mood-icon">🥩</span>
-          <strong>報告結束・期末聚餐</strong>
-          <span>必比登蔬食、義式餐酒與燒肉</span>
-        </button>
-      </div>
+      <h2 class="hero-title">今天想吃什麼嗎？</h2>
+      <p class="hero-subtitle">告訴我你現在的狀態，決定接下來要去哪裡。</p>
 
-      <!-- 主行動按鈕 (CTA) -->
-      <div class="hero-actions">
-        <button class="enter-map-btn" id="btn-enter-all">探索全部 9 間美食地圖 →</button>
+      <!-- 兩個主選項按鈕 -->
+      <div class="hero-choice-grid">
+        <button class="choice-btn primary" id="btn-hungry">我餓了</button>
+        <button class="choice-btn secondary" id="btn-not-hungry">我不餓</button>
       </div>
     </div>
   </section>
+
+  <!-- 「我不餓」內嵌影片畫面（完整播放） -->
+  <section class="video-overlay" id="video-overlay">
+    <div class="video-content">
+      <h2 class="video-title">那先看個影片放鬆一下吧</h2>
+      <div class="video-wrapper">
+        <!-- 請將你的完整影片命名為 video.mp4 並放在同一個資料夾中 -->
+        <video
+          id="not-hungry-video"
+          src="video.mp4"
+          controls
+          muted
+          playsinline>
+          你的瀏覽器不支援 HTML5 影片播放。
+        </video>
+      </div>
+      <button class="enter-map-btn" id="btn-actually-hungry">我其實餓了 →</button>
+    </div>
+  </section>
+
   <!-- 頂部導覽列 -->
   <header class="navbar">
     <div class="brand">
@@ -89,8 +74,8 @@
       <div class="sidebar-header">
         <p class="eyebrow">UPDATED 2026・竹北六家生活圈</p>
         <h2>陽明交大客家學院周邊 9 間必吃精選</h2>
-        <p class="subtitle">從課間快速午餐、新瓦屋文青咖啡廳到期末聚餐燒肉，點擊卡片即可在地圖定位與導航。</p>
-        
+        <p class="subtitle">從課間快速午餐、園區森林咖啡廳到期末聚餐料理，點擊卡片即可在地圖定位與導航。</p>
+
         <!-- 分類篩選器 -->
         <div class="filter-bar" id="filter-bar">
           <button class="filter-chip active" data-category="all">全部 (9)</button>
@@ -113,7 +98,7 @@
     </section>
   </main>
 
-  <!-- 規劃理念與作業說明彈窗（方便老師或訪客查看） -->
+  <!-- 規劃理念與作業說明彈窗 -->
   <div class="modal-overlay" id="about-modal">
     <div class="modal-card">
       <button class="modal-close" id="close-modal">&times;</button>
@@ -122,7 +107,7 @@
       <p>本網站參考 <strong>Eater 38</strong> 編輯策展風格設計，針對陽明交通大學客家文化學院師生與竹北六家生活圈訪客打造。</p>
       <ul>
         <li><strong>雙欄空間連動設計：</strong>左側編號列表與右側地圖標記即時同步，降低尋找餐廳的認知負荷。</li>
-        <li><strong>消費者決策三要素：</strong>明確標示步行/騎車距離（理解力）、學生實訪亮點（可信度）與一鍵開啟導航按鈕（行動力 CTA）。</li>
+        <li><strong>消費者決策三要素：</strong>明確標示步行距離（理解力）、學生實訪亮點（可信度）與一鍵開啟導航按鈕（行動力 CTA）。</li>
         <li><strong>數據驅動追蹤：</strong>全站埋設 Google Analytics 4 (GA4)，追蹤熱門店家點擊與 Google Maps 外連轉換率。</li>
       </ul>
     </div>
