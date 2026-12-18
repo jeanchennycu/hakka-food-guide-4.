@@ -134,10 +134,11 @@ L.tileLayer(`https://api.mapbox.com/styles/v1/${MAPBOX_STYLE}/tiles/512/{z}/{x}/
   zoomOffset: -1,
   maxZoom: 19
 }).addTo(map);
-// 標記陽明交大客家文化學院地標
+
+// 標記陽明交大客家文化學院地標（暖可可深棕標籤）
 const campusIcon = L.divIcon({
   className: '',
-  html: `<div style="background:#1f3a52;color:#fff;padding:4px 10px;border-radius:14px;font-size:12px;font-weight:700;white-space:nowrap;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.3);">🏫 交大客家學院</div>`,
+  html: `<div style="background:#3d2b1f;color:#fff;padding:4px 10px;border-radius:14px;font-size:12px;font-weight:700;white-space:nowrap;border:2px solid #fff;box-shadow:0 2px 8px rgba(61,43,31,0.35);">🏫 交大客家學院</div>`,
   iconSize: [110, 28],
   iconAnchor: [55, 14]
 });
@@ -174,9 +175,9 @@ function renderRestaurants(category = 'all') {
       .addTo(map)
       .bindPopup(`
         <div style="min-width:180px;">
-          <strong style="font-size:15px;color:#d9232e;">${item.id}. ${item.name}</strong><br>
-          <span style="font-size:12px;color:#666;">${item.distance}</span><br>
-          <a href="${item.mapUrl}" target="_blank" style="display:inline-block;margin-top:6px;color:#d9232e;font-weight:700;font-size:12px;">開啟 Google 地圖導航 →</a>
+          <strong style="font-size:15px;color:#b85233;">${item.id}. ${item.name}</strong><br>
+          <span style="font-size:12px;color:#756358;">${item.distance}</span><br>
+          <a href="${item.mapUrl}" target="_blank" style="display:inline-block;margin-top:6px;color:#b85233;font-weight:700;font-size:12px;">開啟 Google 地圖導航 →</a>
         </div>
       `);
 
@@ -290,7 +291,7 @@ if (modal && document.getElementById('btn-about-modal')) {
 // 初始載入全部店家
 renderRestaurants('all');
 
-// 8. 互動式開場封面控制
+// 8. 互動式開場封面與「我不餓」影片切換控制
 function enterMapExperience(selectedCategory = 'all') {
   const heroEl = document.getElementById('landing-hero');
   if (heroEl) {
@@ -315,37 +316,56 @@ function enterMapExperience(selectedCategory = 'all') {
   }
 }
 
-document.querySelectorAll('.mood-card').forEach(card => {
-  card.addEventListener('click', () => {
-    const preset = card.getAttribute('data-preset');
-    enterMapExperience(preset);
-  });
-});
-
-const enterAllBtn = document.getElementById('btn-enter-all');
-if (enterAllBtn) {
-  enterAllBtn.addEventListener('click', () => enterMapExperience('all'));
+// 「我餓了」：直接進入全部美食地圖
+const btnHungry = document.getElementById('btn-hungry');
+if (btnHungry) {
+  btnHungry.addEventListener('click', () => enterMapExperience('all'));
 }
 
+// 「我不餓」：切換到影片畫面並從頭自動完整播放
+const btnNotHungry = document.getElementById('btn-not-hungry');
+const videoOverlay = document.getElementById('video-overlay');
+const videoEl = document.getElementById('not-hungry-video');
+
+if (btnNotHungry && videoOverlay) {
+  btnNotHungry.addEventListener('click', () => {
+    const heroEl = document.getElementById('landing-hero');
+    if (heroEl) heroEl.classList.add('hidden');
+    videoOverlay.classList.add('open');
+
+    if (videoEl) {
+      videoEl.currentTime = 0;
+      videoEl.play().catch(() => {
+        // 若瀏覽器阻擋自動播放，使用者仍可手動點擊播放鍵
+      });
+    }
+
+    if (typeof gtag === 'function') {
+      gtag('event', 'click_not_hungry_video', {
+        'event_category': 'engagement'
+      });
+    }
+  });
+}
+
+// 影片頁面的「我其實餓了」：暫停影片並跳轉至美食地圖
+const btnActuallyHungry = document.getElementById('btn-actually-hungry');
+if (btnActuallyHungry && videoOverlay) {
+  btnActuallyHungry.addEventListener('click', () => {
+    videoOverlay.classList.remove('open');
+    if (videoEl) {
+      videoEl.pause();
+      videoEl.currentTime = 0;
+    }
+    enterMapExperience('all');
+  });
+}
+
+// 點擊左上角品牌 Logo 可回到開場封面
 const brandEl = document.querySelector('.brand');
 if (brandEl) {
-  brandEl.style.cursor = 'pointer';
   brandEl.addEventListener('click', () => {
     const heroEl = document.getElementById('landing-hero');
     if (heroEl) heroEl.classList.remove('hidden');
   });
 }
-
-// 9. 開場雲霧散開動畫控制
-window.addEventListener('load', () => {
-  const cloudIntro = document.getElementById('cloud-intro');
-  if (cloudIntro) {
-    setTimeout(() => {
-      cloudIntro.classList.add('disperse');
-    }, 400);
-
-    setTimeout(() => {
-      cloudIntro.remove();
-    }, 3000);
-  }
-});
