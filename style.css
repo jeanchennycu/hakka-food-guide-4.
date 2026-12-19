@@ -53,7 +53,7 @@ body {
   overflow: hidden;
 }
 
-/* ================= 頂部導覽列（已移除橘色底線） ================= */
+/* ================= 頂部導覽列（柔和陰影） ================= */
 .navbar {
   height: 64px;
   background: var(--warm-dark);
@@ -694,7 +694,7 @@ body {
 /* ================= 平板版配置 (769px ~ 1024px) ================= */
 @media (max-width: 1024px) and (min-width: 821px) {
   .sidebar {
-    width: 340px; /* 縮小側欄寬度，把更多空間留給右側地圖 */
+    width: 340px;
   }
   .hero-carousel {
     max-width: 640px;
@@ -702,50 +702,12 @@ body {
   }
 }
 
-/* ================= 手機版與直向平板配置 (820px 以下) ================= */
-@media (max-width: 820px) {
-  body {
-    overflow: auto;
-    height: auto;
-  }
-  .navbar {
-    padding: 0 14px;
-    height: 56px;
-  }
-  .nav-btn {
-    padding: 5px 10px;
-    font-size: 12px;
-  }
-  .main-container {
-    flex-direction: column-reverse;
-    height: auto;
-  }
-  .sidebar {
-    width: 100%;
-    height: auto;
-    overflow-y: visible;
-  }
-  .map-wrapper {
-    height: 360px;
-    width: 100%;
-  }
-  .brand h1 span {
-    display: none;
-  }
-  .hero-carousel {
-    height: 220px;
-    margin: 14px auto 24px;
-  }
-  .landing-hero {
-    overflow-y: auto; /* 避免小螢幕手機內容太高時無法往下滑 */
-  }
-}
-
 /* ================= 手機版與直向平板：上下各半、地圖固定在上方 ================= */
 @media (max-width: 820px) {
   body {
-    overflow: hidden;      /* 鎖住整頁，讓下方清單獨立捲動，地圖才不會被滑走 */
-    height: 100dvh;        /* 滿版高度（自動避開手機瀏覽器網址列） */
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
   }
   .navbar {
     padding: 0 14px;
@@ -756,19 +718,30 @@ body {
     font-size: 12px;
   }
   .main-container {
-    flex-direction: column-reverse; /* 把地圖拉到最上方 */
+    display: flex;
+    flex-direction: column-reverse; /* 地圖在上、清單在下 */
+    height: calc(100vh - 56px);
     height: calc(100dvh - 56px);
+    min-height: 0;
   }
   .map-wrapper {
     width: 100%;
-    height: 45%;           /* 地圖佔上半部 45%（想剛好一半可改 50%） */
+    height: 45%;           /* 地圖固定佔上半部 45%（想剛好一半可改 50%） */
+    min-height: 260px;     /* 保底高度，確保手機絕對看得到地圖 */
     flex-shrink: 0;
+    position: relative;
+  }
+  #map {
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
   }
   .sidebar {
     width: 100%;
     height: 55%;           /* 餐廳清單佔下半部 55%（地圖改 50% 這裡就改 50%） */
-    overflow-y: auto;      /* 清單區可獨立上下滑動 */
-    -webkit-overflow-scrolling: touch; /* 讓 iPhone 滑動更順暢 */
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .brand h1 span {
     display: none;
@@ -779,5 +752,30 @@ body {
   }
   .landing-hero {
     overflow-y: auto;
+  }
+}
+
+/* ================= 小螢幕手機微調 (480px 以下) ================= */
+@media (max-width: 480px) {
+  .hero-carousel {
+    height: 180px;
+  }
+  .choice-btn {
+    min-width: 135px;
+    padding: 12px 20px;
+    font-size: 17px;
+  }
+  .modal-card {
+    padding: 20px 16px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .address-text {
+    max-width: 100%;
   }
 }
