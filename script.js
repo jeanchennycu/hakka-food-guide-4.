@@ -401,3 +401,13 @@ if (brandEl) {
     if (heroEl) heroEl.classList.remove('hidden');
   });
 }
+// 開場封面純圖片自動輪播
+const slides = document.querySelectorAll('#hero-carousel .carousel-slide');
+if (slides.length > 0) {
+  let currentSlide = 0;
+  setInterval(() => {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+  }, 2800); // 2800 毫秒 = 2.8 秒切換一張
+}
