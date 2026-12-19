@@ -1,15 +1,16 @@
-/* ================= 溫暖暖色調主題變數 (Warm Editorial Palette) ================= */
+/* ================= 溫暖編輯風進階配色 (Warm Editorial + Olive) ================= */
 :root {
-  --warm-primary: #b85233;      /* 焦糖暖橘 / 陶土磚紅（主按鈕、強調色） */
-  --warm-primary-hover: #963f25;/* 深陶土色（懸停） */
-  --warm-dark: #3d2b1f;         /* 烘焙可可深棕（導覽列、側欄標題底色） */
-  --warm-mid: #6b4e3d;          /* 溫潤摩卡棕（膠囊標籤、次要標題） */
-  --warm-cream: #fbf8f3;        /* 燕麥奶白（主背景、清單底色） */
-  --warm-surface: #ffffff;      /* 純白卡片與彈窗 */
-  --warm-soft: #f2ebe1;         /* 拿鐵米色（懸停/選中高亮底色） */
-  --warm-line: #e4dacd;         /* 暖灰細分隔線 */
-  --text-main: #2e221b;         /* 暖深棕黑（主文字） */
-  --text-muted: #756358;        /* 暖灰棕（輔助文字、地址） */
+  --warm-dark: #332419;          /* 深咖啡色：主要背景、導覽列、標題 */
+  --warm-cream: #faf6f0;         /* 米白色：內容背景、清單底色 */
+  --warm-primary: #b85233;       /* 磚橘色：重要按鈕、重點資訊 */
+  --warm-primary-hover: #963f25; /* 深磚橘（按鈕懸停） */
+  --olive-accent: #6e7d5e;       /* 淺橄欖綠：標籤與裝飾點綴 */
+  --olive-soft: #8a9978;         /* 柔霧橄欖綠（深底文字/細微邊框） */
+  --warm-surface: #ffffff;       /* 純白表面 */
+  --warm-soft: #f2ebe1;          /* 拿鐵米色（卡片懸停/選中高亮） */
+  --warm-line: #e4dacd;          /* 暖灰細分隔線 */
+  --text-main: #2e221b;          /* 暖深棕黑（主內文） */
+  --text-muted: #756358;         /* 暖灰棕（輔助文字） */
 }
 
 /* ================= 字體系統：Playfair Display + Noto Serif TC + Noto Sans TC ================= */
@@ -104,7 +105,7 @@ body {
 
 .nav-btn {
   background: transparent;
-  border: 1px solid rgba(255, 245, 235, 0.3);
+  border: 1px solid rgba(250, 246, 240, 0.3);
   color: #f8f2ea;
   padding: 6px 14px;
   border-radius: 6px;
@@ -136,7 +137,7 @@ body {
   flex-shrink: 0;
 }
 
-/* 側欄頂部標題區：暖可可棕滿版色塊 */
+/* 側欄頂部標題區：深咖啡滿版色塊 */
 .sidebar-header {
   background: var(--warm-dark);
   color: #fff;
@@ -144,8 +145,8 @@ body {
 }
 
 .sidebar-header .eyebrow {
-  color: #e6b89c;
-  letter-spacing: 0.12em;
+  color: var(--olive-soft);
+  letter-spacing: 0.14em;
   font-size: 11px;
   font-weight: 700;
   margin-bottom: 6px;
@@ -167,7 +168,7 @@ body {
   margin-bottom: 16px;
 }
 
-/* 分類篩選按鈕：暖棕底上的圓角膠囊 */
+/* 分類篩選按鈕：深咖啡底上的圓角膠囊 */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -175,9 +176,9 @@ body {
 }
 
 .filter-chip {
-  background: rgba(255, 248, 240, 0.12);
+  background: rgba(250, 246, 240, 0.12);
   color: #f4ece3;
-  border: 1px solid rgba(255, 248, 240, 0.28);
+  border: 1px solid rgba(250, 246, 240, 0.28);
   border-radius: 999px;
   padding: 5px 14px;
   font-size: 12px;
@@ -187,7 +188,7 @@ body {
 }
 
 .filter-chip:hover {
-  background: rgba(255, 248, 240, 0.22);
+  background: rgba(250, 246, 240, 0.22);
 }
 
 .filter-chip.active {
@@ -197,7 +198,7 @@ body {
   font-weight: 700;
 }
 
-/* 餐廳清單區：極簡暖調細線分隔 */
+/* 餐廳清單區：米白背景與細線分隔 */
 .restaurant-list {
   padding: 0;
   background: var(--warm-cream);
@@ -262,13 +263,15 @@ body {
   color: var(--text-muted);
 }
 
+/* 店家分類膠囊標籤：淺橄欖綠 */
 .tag-pill {
-  background: var(--warm-mid);
+  background: var(--olive-accent);
   color: #fff;
   padding: 2px 10px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 500;
+  letter-spacing: 0.03em;
 }
 
 .card-desc {
@@ -323,12 +326,12 @@ body {
   position: absolute;
   bottom: 24px;
   left: 20px;
-  background: rgba(251, 248, 243, 0.96);
+  background: rgba(250, 246, 240, 0.96);
   color: var(--warm-dark);
   padding: 8px 14px;
   border-radius: 6px;
   border: 1px solid var(--warm-line);
-  box-shadow: 0 2px 10px rgba(61, 43, 31, 0.14);
+  box-shadow: 0 2px 10px rgba(51, 36, 25, 0.14);
   font-size: 13px;
   font-weight: 700;
   z-index: 800;
@@ -340,10 +343,10 @@ body {
 .campus-dot {
   width: 12px;
   height: 12px;
-  background: var(--warm-dark);
+  background: var(--olive-accent);
   border: 2px solid #fff;
   border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--warm-dark);
+  box-shadow: 0 0 0 2px var(--olive-accent);
 }
 
 .custom-pin {
@@ -358,7 +361,7 @@ body {
   justify-content: center;
   font-weight: 900;
   font-size: 14px;
-  box-shadow: 0 3px 8px rgba(61, 43, 31, 0.3);
+  box-shadow: 0 3px 8px rgba(51, 36, 25, 0.3);
   transition: transform 0.2s, background 0.2s;
 }
 
@@ -374,7 +377,7 @@ body {
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background: linear-gradient(135deg, #2e1f17 0%, #5c3a28 55%, #8a5233 100%);
+  background: linear-gradient(135deg, #2b1e15 0%, var(--warm-dark) 55%, #4a3525 100%);
   color: #fff;
   z-index: 3000;
   display: flex;
@@ -391,99 +394,59 @@ body {
 }
 
 .hero-content {
-  max-width: 1100px;
+  max-width: 860px;
   width: 100%;
   text-align: center;
 }
 
 .hero-tag {
   display: inline-block;
-  background: var(--warm-primary);
-  color: #fff;
+  background: var(--olive-accent);
+  color: var(--warm-cream);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.5px;
   padding: 6px 16px;
   border-radius: 999px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .hero-title {
-  font-size: clamp(30px, 5vw, 48px);
-  font-weight: 900;
-  line-height: 1.25;
-  margin-bottom: 12px;
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.15;
+  margin-bottom: 10px;
   letter-spacing: 0.04em;
+  color: var(--warm-cream);
 }
 
-.hero-subtitle {
-  font-size: 16px;
-  color: rgba(255, 245, 235, 0.85);
-  max-width: 520px;
-  margin: 0 auto 24px;
-  line-height: 1.6;
-}
-
-/* ================= 開場封面：橫向手風琴輪播 ================= */
-.hero-accordion {
-  display: flex;
-  width: 100%;
-  height: 280px;
-  gap: 8px;
-  margin: 20px auto 32px;
-}
-
-.acc-item {
-  flex: 1;
-  background-size: cover;
-  background-position: center;
-  border-radius: 12px;
+/* ================= 開場封面：純圖片自動輪播（無文字） ================= */
+.hero-carousel {
   position: relative;
+  width: 100%;
+  max-width: 760px;
+  height: 320px;
+  margin: 18px auto 30px;
+  border-radius: 14px;
   overflow: hidden;
-  cursor: pointer;
-  transition: flex 0.55s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.3s ease;
-  filter: brightness(0.78);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 248, 240, 0.18);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(250, 246, 240, 0.16);
+  background: #241812;
 }
 
-.acc-item:hover {
-  flex: 4.5;
-  filter: brightness(1.05);
-}
-
-.acc-item::after {
-  content: "";
+.carousel-slide {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(46, 31, 23, 0.82) 0%, transparent 55%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.9s ease-in-out;
 }
 
-.acc-item:hover::after {
+.carousel-slide.active {
   opacity: 1;
-}
-
-.acc-label {
-  position: absolute;
-  bottom: 14px;
-  left: 16px;
-  z-index: 2;
-  color: #fbf8f3;
-  font-family: 'Playfair Display', 'Noto Serif TC', serif !important;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: all 0.35s ease;
-}
-
-.acc-item:hover .acc-label {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .hero-choice-grid {
@@ -495,7 +458,7 @@ body {
 
 .choice-btn {
   min-width: 180px;
-  padding: 16px 36px;
+  padding: 15px 36px;
   font-size: 18px;
   font-weight: 700;
   border-radius: 8px;
@@ -518,13 +481,13 @@ body {
 }
 
 .choice-btn.secondary {
-  background: rgba(255, 248, 240, 0.12);
-  color: #fff;
-  border: 2px solid rgba(255, 248, 240, 0.65);
+  background: rgba(250, 246, 240, 0.12);
+  color: var(--warm-cream);
+  border: 2px solid rgba(250, 246, 240, 0.65);
 }
 
 .choice-btn.secondary:hover {
-  background: rgba(255, 248, 240, 0.24);
+  background: rgba(250, 246, 240, 0.24);
   transform: translateY(-2px);
 }
 
@@ -533,7 +496,7 @@ body {
   display: none;
   position: fixed;
   inset: 0;
-  background: linear-gradient(160deg, #241812 0%, #3d2b1f 100%);
+  background: linear-gradient(160deg, #241812 0%, var(--warm-dark) 100%);
   color: #fff;
   z-index: 3100;
   flex-direction: column;
@@ -560,7 +523,7 @@ body {
   font-size: 24px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #fbf4ec;
+  color: var(--warm-cream);
 }
 
 .video-wrapper {
@@ -623,6 +586,10 @@ body {
   position: relative;
   border-top: 5px solid var(--warm-primary);
   box-shadow: 0 16px 40px rgba(46, 34, 27, 0.28);
+}
+
+.modal-card .brand-badge {
+  background: var(--olive-accent);
 }
 
 .modal-close {
@@ -743,20 +710,8 @@ body {
   .brand h1 span {
     display: none;
   }
-  .hero-accordion {
-    height: 190px;
-    overflow-x: auto;
-    gap: 10px;
-    padding-bottom: 6px;
-  }
-  .acc-item {
-    min-width: 140px;
-    flex: none;
-    filter: brightness(0.95);
-  }
-  .acc-item::after,
-  .acc-label {
-    opacity: 1;
-    transform: none;
+  .hero-carousel {
+    height: 220px;
+    margin: 14px auto 24px;
   }
 }
