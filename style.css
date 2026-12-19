@@ -12,7 +12,7 @@
   --text-muted: #756358;        /* 暖灰棕（輔助文字、地址） */
 }
 
-/* ================= 全站統一字型：思源黑體 ================= */
+/* ================= 全站統一字型：手寫體 / 書法體 ================= */
 *,
 body,
 button,
@@ -33,7 +33,7 @@ textarea,
 .cta-link,
 .leaflet-container {
   box-sizing: border-box;
-  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: 'Caveat', 'LXGW WenKai TC', cursive, sans-serif !important;
 }
 
 * {
