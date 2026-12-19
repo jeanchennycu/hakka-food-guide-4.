@@ -18,12 +18,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-
-  <!-- Leaflet 地圖樣式與你的主樣式表（這兩行一定要保留！） -->
+<!-- Leaflet 地圖樣式與你的主樣式表（這兩行一定要保留！） -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
+<body>
+  <!-- 互動式開場封面 (Landing Hero) -->
+  <section class="landing-hero" id="landing-hero">
+    <div class="hero-content">
+      <span class="hero-tag">NYCU HAKKA CAMPUS</span>
+      <h2 class="hero-title">中午要吃什麼？</h2>
      
+      <!-- 兩個主選項按鈕 -->
+      <div class="hero-choice-grid">
+        <button class="choice-btn primary" id="btn-hungry">我餓了</button>
+        <button class="choice-btn secondary" id="btn-not-hungry">我不餓</button>
+      </div>
+    </div>
+  </section>
       <!-- 兩個主選項按鈕 -->
       <div class="hero-choice-grid">
         <button class="choice-btn primary" id="btn-hungry">我餓了</button>
