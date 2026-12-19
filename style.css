@@ -702,7 +702,7 @@ body {
   }
 }
 
-/* ================= 手機版與直向平板：上下各半、地圖固定在上方 ================= */
+/* ================= 手機版與直向平板：敘述在上、地圖固定在下 ================= */
 @media (max-width: 820px) {
   body {
     overflow: hidden;
@@ -719,14 +719,23 @@ body {
   }
   .main-container {
     display: flex;
-    flex-direction: column-reverse; /* 地圖在上、清單在下 */
+    flex-direction: column; /* 敘述清單在上、地圖在下 */
     height: calc(100vh - 56px);
     height: calc(100dvh - 56px);
     min-height: 0;
   }
+  .sidebar {
+    width: 100%;
+    height: 55%;           /* 上半部：餐廳清單佔 55%（想各半可改 50%） */
+    min-height: 0;
+    overflow-y: auto;      /* 清單可獨立上下滑動 */
+    -webkit-overflow-scrolling: touch;
+    border-right: none;
+    border-bottom: 1px solid var(--warm-line);
+  }
   .map-wrapper {
     width: 100%;
-    height: 45%;           /* 地圖固定佔上半部 45%（想剛好一半可改 50%） */
+    height: 45%;           /* 下半部：地圖固定佔 45%（想各半可改 50%） */
     min-height: 260px;     /* 保底高度，確保手機絕對看得到地圖 */
     flex-shrink: 0;
     position: relative;
@@ -735,13 +744,6 @@ body {
     width: 100%;
     height: 100%;
     min-height: 260px;
-  }
-  .sidebar {
-    width: 100%;
-    height: 55%;           /* 餐廳清單佔下半部 55%（地圖改 50% 這裡就改 50%） */
-    min-height: 0;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
   }
   .brand h1 span {
     display: none;
