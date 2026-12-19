@@ -62,7 +62,6 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 4px solid var(--warm-primary);
   flex-shrink: 0;
   z-index: 1000;
 }
