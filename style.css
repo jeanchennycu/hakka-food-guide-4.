@@ -13,30 +13,31 @@
 }
 
 /* ================= 全站統一字型：手寫體 / 書法體 ================= */
-/* ================= 全站統一字型：Cactus Classical Serif ================= */
+/* ================= 字體系統：Playfair Display + Noto Serif TC + Noto Sans TC ================= */
 *,
 body,
 button,
 input,
 select,
 textarea,
-.landing-hero,
-.landing-hero *,
-.video-overlay,
-.video-overlay *,
-.sidebar,
-.sidebar-header h2,
-.card-title-group h3,
-.brand h1,
-.restaurant-card,
-.filter-chip,
-.tag-pill,
-.cta-link,
 .leaflet-container {
   box-sizing: border-box;
-  font-family: 'Cactus Classical Serif', serif !important;
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+/* 標題、英文標籤與強調文字：英文優先 Playfair Display，中文自動接 Noto Serif TC */
+h1, h2, h3, h4,
+.hero-title,
+.hero-tag,
+.video-title,
+.brand-badge,
+.brand h1,
+.eyebrow,
+.sidebar-header h2,
+.card-title-group h3,
+.modal-card h3 {
+  font-family: 'Playfair Display', 'Noto Serif TC', serif !important;
+}
 * {
   margin: 0;
   padding: 0;
