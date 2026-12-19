@@ -391,7 +391,7 @@ body {
 }
 
 .hero-content {
-  max-width: 720px;
+  max-width: 1100px;
   width: 100%;
   text-align: center;
 }
@@ -405,14 +405,14 @@ body {
   letter-spacing: 1.5px;
   padding: 6px 16px;
   border-radius: 999px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .hero-title {
   font-size: clamp(30px, 5vw, 48px);
   font-weight: 900;
   line-height: 1.25;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -420,8 +420,70 @@ body {
   font-size: 16px;
   color: rgba(255, 245, 235, 0.85);
   max-width: 520px;
-  margin: 0 auto 32px;
+  margin: 0 auto 24px;
   line-height: 1.6;
+}
+
+/* ================= 開場封面：橫向手風琴輪播 ================= */
+.hero-accordion {
+  display: flex;
+  width: 100%;
+  height: 280px;
+  gap: 8px;
+  margin: 20px auto 32px;
+}
+
+.acc-item {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex 0.55s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.3s ease;
+  filter: brightness(0.78);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 248, 240, 0.18);
+}
+
+.acc-item:hover {
+  flex: 4.5;
+  filter: brightness(1.05);
+}
+
+.acc-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(46, 31, 23, 0.82) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.acc-item:hover::after {
+  opacity: 1;
+}
+
+.acc-label {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  z-index: 2;
+  color: #fbf8f3;
+  font-family: 'Playfair Display', 'Noto Serif TC', serif !important;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.35s ease;
+}
+
+.acc-item:hover .acc-label {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .hero-choice-grid {
@@ -680,5 +742,21 @@ body {
   }
   .brand h1 span {
     display: none;
+  }
+  .hero-accordion {
+    height: 190px;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 6px;
+  }
+  .acc-item {
+    min-width: 140px;
+    flex: none;
+    filter: brightness(0.95);
+  }
+  .acc-item::after,
+  .acc-label {
+    opacity: 1;
+    transform: none;
   }
 }
