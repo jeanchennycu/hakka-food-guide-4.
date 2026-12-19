@@ -13,6 +13,7 @@
 }
 
 /* ================= 全站統一字型：手寫體 / 書法體 ================= */
+/* ================= 全站統一字型：Cactus Classical Serif ================= */
 *,
 body,
 button,
@@ -33,7 +34,7 @@ textarea,
 .cta-link,
 .leaflet-container {
   box-sizing: border-box;
-  font-family: 'Caveat', 'LXGW WenKai TC', cursive, sans-serif !important;
+  font-family: 'Cactus Classical Serif', serif !important;
 }
 
 * {
