@@ -12,7 +12,6 @@
   --text-muted: #756358;        /* 暖灰棕（輔助文字、地址） */
 }
 
-/* ================= 全站統一字型：手寫體 / 書法體 ================= */
 /* ================= 字體系統：Playfair Display + Noto Serif TC + Noto Sans TC ================= */
 *,
 body,
@@ -38,6 +37,7 @@ h1, h2, h3, h4,
 .modal-card h3 {
   font-family: 'Playfair Display', 'Noto Serif TC', serif !important;
 }
+
 * {
   margin: 0;
   padding: 0;
@@ -372,6 +372,8 @@ body {
 .landing-hero {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
   background: linear-gradient(135deg, #2e1f17 0%, #5c3a28 55%, #8a5233 100%);
   color: #fff;
   z-index: 3000;
@@ -590,29 +592,6 @@ body {
   padding-left: 20px;
 }
 
-/* ================= 手機版響應式設計 ================= */
-@media (max-width: 820px) {
-  body {
-    overflow: auto;
-    height: auto;
-  }
-  .main-container {
-    flex-direction: column-reverse;
-    height: auto;
-  }
-  .sidebar {
-    width: 100%;
-    height: auto;
-    overflow-y: visible;
-  }
-  .map-wrapper {
-    height: 360px;
-    width: 100%;
-  }
-  .brand h1 span {
-    display: none;
-  }
-}
 /* ================= 「你的推薦」問卷表單樣式 ================= */
 .recommend-form {
   margin-top: 18px;
@@ -678,4 +657,28 @@ body {
   border-radius: 8px;
   text-align: center;
   color: var(--warm-dark);
+}
+
+/* ================= 手機版響應式設計 ================= */
+@media (max-width: 820px) {
+  body {
+    overflow: auto;
+    height: auto;
+  }
+  .main-container {
+    flex-direction: column-reverse;
+    height: auto;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    overflow-y: visible;
+  }
+  .map-wrapper {
+    height: 360px;
+    width: 100%;
+  }
+  .brand h1 span {
+    display: none;
+  }
 }
