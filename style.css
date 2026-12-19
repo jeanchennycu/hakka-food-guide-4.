@@ -63,6 +63,7 @@ body {
   align-items: center;
   justify-content: space-between;
   flex-shrink: 0;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
   z-index: 1000;
 }
 
