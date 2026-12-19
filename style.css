@@ -53,7 +53,7 @@ body {
   overflow: hidden;
 }
 
-/* ================= 頂部導覽列 ================= */
+/* ================= 頂部導覽列（已移除橘色底線） ================= */
 .navbar {
   height: 64px;
   background: var(--warm-dark);
@@ -455,11 +455,14 @@ body {
   flex-wrap: wrap;
 }
 
+/* 按鈕字體統一改為 Playfair Display（與 Hungry? 相同） */
 .choice-btn {
   min-width: 180px;
   padding: 15px 36px;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
+  font-family: 'Playfair Display', 'Noto Serif TC', serif !important;
+  font-style: italic;
   border-radius: 8px;
   cursor: pointer;
   letter-spacing: 0.06em;
