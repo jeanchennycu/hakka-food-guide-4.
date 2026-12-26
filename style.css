@@ -781,3 +781,47 @@ body {
     max-width: 100%;
   }
 }
+/* ================= 新增：必點菜色與價位強調樣式 ================= */
+.price-text {
+  font-weight: 700;
+  color: var(--warm-primary);
+}
+
+.must-try-box {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: rgba(184, 82, 51, 0.08);
+  border-left: 3px solid var(--warm-primary);
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+.must-try-label {
+  background: var(--warm-primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.must-try-text {
+  color: var(--warm-dark);
+  font-weight: 500;
+}
+
+/* 覆蓋 Bootstrap 預設卡片外框，保留原本編輯風細線分隔 */
+.restaurant-card.card {
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--warm-line);
+  background: var(--warm-cream);
+}
+
+.restaurant-card.card.active {
+  background: var(--warm-soft);
+  border-left: 4px solid var(--warm-primary);
+}
