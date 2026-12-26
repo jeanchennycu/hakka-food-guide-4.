@@ -53,12 +53,19 @@
     </div>
   </section>
 
- <div class="video-wrapper">
-  <video id="not-hungry-video" controls playsinline style="width:100%; border-radius:12px;">
-    <source src="hungry.mp4" type="video/mp4">
-    你的瀏覽器不支援影片播放。
-  </video>
-</div>
+<!-- 「我不餓」內嵌影片畫面 -->
+  <section class="video-overlay" id="video-overlay">
+    <div class="video-content container">
+      <h2 class="video-title">現在餓了嗎？</h2>
+      <div class="video-wrapper">
+        <video id="not-hungry-video" controls playsinline style="width:100%; border-radius:12px;">
+          <source src="hungry.mp4" type="video/mp4">
+          你的瀏覽器不支援影片播放。
+        </video>
+      </div>
+      <button class="btn enter-map-btn" id="btn-actually-hungry">我其實餓了 →</button>
+    </div>
+  </section>
 
   <!-- 頂部導覽列（Bootstrap navbar） -->
   <header class="navbar navbar-expand px-3 px-md-4">
