@@ -53,26 +53,12 @@
     </div>
   </section>
 
-  <!-- 「我不餓」內嵌影片畫面 -->
-  <section class="video-overlay" id="video-overlay">
-    <div class="video-content container">
-      <h2 class="video-title">現在餓了嗎？</h2>
-      <div class="video-wrapper">
-        <div style="position:relative; width:100%; height:0px; padding-bottom:56.250%">
-          <iframe
-            id="not-hungry-video"
-            data-src="https://streamable.com/e/fbt3j0?autoplay=1"
-            allow="fullscreen; autoplay"
-            allowfullscreen
-            height="100%"
-            width="100%"
-            style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden;">
-          </iframe>
-        </div>
-      </div>
-      <button class="btn enter-map-btn" id="btn-actually-hungry">我其實餓了 →</button>
-    </div>
-  </section>
+ <div class="video-wrapper">
+  <video id="not-hungry-video" controls playsinline style="width:100%; border-radius:12px;">
+    <source src="hungry.mp4" type="video/mp4">
+    你的瀏覽器不支援影片播放。
+  </video>
+</div>
 
   <!-- 頂部導覽列（Bootstrap navbar） -->
   <header class="navbar navbar-expand px-3 px-md-4">
