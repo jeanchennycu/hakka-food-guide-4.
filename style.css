@@ -825,3 +825,22 @@ body {
   background: var(--warm-soft);
   border-left: 4px solid var(--warm-primary);
 }
+/* 確保電腦版左側清單可以獨立上下捲動 */
+@media (min-width: 768px) {
+  .main-container {
+    height: calc(100vh - 64px);
+    overflow: hidden;
+  }
+  .sidebar {
+    height: 100%;
+    overflow-y: auto;
+  }
+}
+
+/* 讓手機版頁面也能正常往下滑動看全部 9 間店 */
+@media (max-width: 767.98px) {
+  .sidebar {
+    height: auto;
+    overflow: visible;
+  }
+}
