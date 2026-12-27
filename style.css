@@ -48,6 +48,7 @@ body {
   color: var(--text-main);
   background-color: var(--warm-cream);
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -122,19 +123,17 @@ body {
   color: #fff;
 }
 
-/* ================= 主版面：左右雙欄 ================= */
+/* ================= 主版面：搭配 Bootstrap Grid ================= */
 .main-container {
-  display: flex;
   flex: 1;
   height: calc(100vh - 64px);
+  overflow: hidden;
 }
 
 .sidebar {
-  width: 460px;
   background: var(--warm-cream);
   border-right: 1px solid var(--warm-line);
   overflow-y: auto;
-  flex-shrink: 0;
 }
 
 /* 側欄頂部標題區：深咖啡滿版色塊 */
@@ -189,6 +188,7 @@ body {
 
 .filter-chip:hover {
   background: rgba(250, 246, 240, 0.22);
+  color: #fff;
 }
 
 .filter-chip.active {
@@ -204,7 +204,8 @@ body {
   background: var(--warm-cream);
 }
 
-.restaurant-card {
+.restaurant-card,
+.restaurant-card.card {
   background: var(--warm-cream);
   border: none;
   border-bottom: 1px solid var(--warm-line);
@@ -214,11 +215,13 @@ body {
   transition: background 0.18s ease;
 }
 
-.restaurant-card:hover {
+.restaurant-card:hover,
+.restaurant-card.card:hover {
   background: var(--warm-soft);
 }
 
-.restaurant-card.active {
+.restaurant-card.active,
+.restaurant-card.card.active {
   background: var(--warm-soft);
   border-left: 4px solid var(--warm-primary);
   padding-left: 16px;
@@ -263,6 +266,11 @@ body {
   color: var(--text-muted);
 }
 
+.price-text {
+  font-weight: 700;
+  color: var(--warm-primary);
+}
+
 /* 店家分類膠囊標籤：淺橄欖綠 */
 .tag-pill {
   background: var(--olive-accent);
@@ -274,6 +282,33 @@ body {
   letter-spacing: 0.03em;
 }
 
+/* 必點菜色強調樣式 */
+.must-try-box {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: rgba(184, 82, 51, 0.08);
+  border-left: 3px solid var(--warm-primary);
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+.must-try-label {
+  background: var(--warm-primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.must-try-text {
+  color: var(--warm-dark);
+  font-weight: 500;
+}
+
 .card-desc {
   color: #4a3a30;
   font-size: 13px;
@@ -281,7 +316,8 @@ body {
   margin: 8px 0 12px;
 }
 
-.card-footer {
+.card-footer,
+.card-footer-custom {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -313,8 +349,8 @@ body {
 
 /* ================= 右側地圖與編號標記 ================= */
 .map-wrapper {
-  flex: 1;
   position: relative;
+  height: 100%;
 }
 
 #map {
@@ -377,6 +413,7 @@ body {
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   background: linear-gradient(135deg, #2b1e15 0%, var(--warm-dark) 55%, #4a3525 100%);
   color: #fff;
   z-index: 3000;
@@ -456,7 +493,6 @@ body {
   flex-wrap: wrap;
 }
 
-/* 按鈕字體統一改為 Playfair Display（與 Hungry? 相同） */
 .choice-btn {
   min-width: 180px;
   padding: 15px 36px;
@@ -481,6 +517,7 @@ body {
   background: var(--warm-primary-hover);
   border-color: var(--warm-primary-hover);
   transform: translateY(-2px);
+  color: #fff;
 }
 
 .choice-btn.secondary {
@@ -492,6 +529,7 @@ body {
 .choice-btn.secondary:hover {
   background: rgba(250, 246, 240, 0.24);
   transform: translateY(-2px);
+  color: var(--warm-cream);
 }
 
 /* ================= 「我不餓」內嵌影片畫面 ================= */
@@ -562,6 +600,7 @@ body {
 .enter-map-btn:hover {
   background: var(--warm-primary-hover);
   transform: scale(1.03);
+  color: #fff;
 }
 
 /* ================= 彈窗樣式 ================= */
@@ -619,51 +658,6 @@ body {
   color: #4a3a30;
 }
 
-.modal-card ul {
-  margin-top: 12px;
-  padding-left: 20px;
-}
-
-/* ================= 「你的推薦」問卷表單樣式 ================= */
-.recommend-form {
-  margin-top: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.form-group label {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--warm-dark);
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--warm-line);
-  border-radius: 6px;
-  background: #ffffff;
-  color: var(--text-main);
-  font-size: 14px;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color: var(--warm-primary);
-}
-
 .submit-rec-btn {
   background: var(--warm-primary);
   color: #ffffff;
@@ -680,6 +674,7 @@ body {
 .submit-rec-btn:hover {
   background: var(--warm-primary-hover);
   transform: translateY(-1px);
+  color: #fff;
 }
 
 .recommend-thanks {
@@ -691,67 +686,85 @@ body {
   color: var(--warm-dark);
 }
 
-/* ================= 平板版配置 (769px ~ 1024px) ================= */
-@media (max-width: 1024px) and (min-width: 821px) {
-  .sidebar {
-    width: 340px;
+/* ================= 電腦版 (768px 以上)：清單在左、地圖在右 ================= */
+@media (min-width: 768px) {
+  .main-container {
+    height: calc(100vh - 64px) !important;
+    overflow: hidden !important;
   }
-  .hero-carousel {
-    max-width: 640px;
-    height: 280px;
+
+  .main-container > .row {
+    height: 100% !important;
+  }
+
+  .sidebar {
+    height: 100% !important;
+    overflow-y: auto !important;
+  }
+
+  .map-wrapper,
+  #map {
+    height: 100% !important;
   }
 }
 
-/* ================= 手機版與直向平板：敘述在上、地圖固定在下 ================= */
-@media (max-width: 820px) {
+/* ================= 手機版 (767px 以下)：地圖在上、清單在下且可獨立滑動 ================= */
+@media (max-width: 767.98px) {
   body {
-    overflow: hidden;
-    height: 100vh;
     height: 100dvh;
+    overflow: hidden;
   }
+
   .navbar {
     padding: 0 14px;
     height: 56px;
   }
+
   .nav-btn {
     padding: 5px 10px;
     font-size: 12px;
   }
+
   .main-container {
-    display: flex;
-    flex-direction: column; /* 敘述清單在上、地圖在下 */
-    height: calc(100vh - 56px);
-    height: calc(100dvh - 56px);
-    min-height: 0;
+    height: calc(100dvh - 56px) !important;
+    overflow: hidden !important;
   }
-  .sidebar {
-    width: 100%;
-    height: 55%;           /* 上半部：餐廳清單佔 55%（想各半可改 50%） */
-    min-height: 0;
-    overflow-y: auto;      /* 清單可獨立上下滑動 */
-    -webkit-overflow-scrolling: touch;
-    border-right: none;
-    border-bottom: 1px solid var(--warm-line);
+
+  .main-container > .row {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    flex-wrap: nowrap !important;
+    height: 100% !important;
   }
+
   .map-wrapper {
-    width: 100%;
-    height: 45%;           /* 下半部：地圖固定佔 45%（想各半可改 50%） */
-    min-height: 260px;     /* 保底高度，確保手機絕對看得到地圖 */
-    flex-shrink: 0;
+    height: 40% !important;
+    min-height: 220px;
+    width: 100% !important;
+    flex: 0 0 40% !important;
     position: relative;
   }
+
   #map {
-    width: 100%;
-    height: 100%;
-    min-height: 260px;
+    height: 100% !important;
+    width: 100% !important;
   }
-  .brand h1 span {
-    display: none;
+
+  .sidebar {
+    height: 60% !important;
+    width: 100% !important;
+    flex: 1 1 60% !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border-right: none;
+    border-top: 1px solid var(--warm-line);
   }
+
   .hero-carousel {
     height: 220px;
     margin: 14px auto 24px;
   }
+
   .landing-hero {
     overflow-y: auto;
   }
@@ -762,141 +775,27 @@ body {
   .hero-carousel {
     height: 180px;
   }
+
   .choice-btn {
     min-width: 135px;
     padding: 12px 20px;
     font-size: 17px;
   }
+
   .modal-card {
     padding: 20px 16px;
     max-height: 90vh;
     overflow-y: auto;
   }
-  .card-footer {
+
+  .card-footer,
+  .card-footer-custom {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
   }
+
   .address-text {
     max-width: 100%;
-  }
-}
-/* ================= 新增：必點菜色與價位強調樣式 ================= */
-.price-text {
-  font-weight: 700;
-  color: var(--warm-primary);
-}
-
-.must-try-box {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  background: rgba(184, 82, 51, 0.08);
-  border-left: 3px solid var(--warm-primary);
-  padding: 6px 10px;
-  border-radius: 4px;
-  font-size: 12.5px;
-}
-
-.must-try-label {
-  background: var(--warm-primary);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 4px;
-  flex-shrink: 0;
-}
-
-.must-try-text {
-  color: var(--warm-dark);
-  font-weight: 500;
-}
-
-/* 覆蓋 Bootstrap 預設卡片外框，保留原本編輯風細線分隔 */
-.restaurant-card.card {
-  border-radius: 0;
-  border: none;
-  border-bottom: 1px solid var(--warm-line);
-  background: var(--warm-cream);
-}
-
-.restaurant-card.card.active {
-  background: var(--warm-soft);
-  border-left: 4px solid var(--warm-primary);
-}
-/* 確保電腦版左側清單可以獨立上下捲動 */
-@media (min-width: 768px) {
-  .main-container {
-    height: calc(100vh - 64px);
-    overflow: hidden;
-  }
-  .sidebar {
-    height: 100%;
-    overflow-y: auto;
-  }
-}
-
-/* 讓手機版頁面也能正常往下滑動看全部 9 間店 */
-@media (max-width: 767.98px) {
-  .sidebar {
-    height: auto;
-    overflow: visible;
-  }
-}
-/* ================= 手機版：地圖在上、清單在下且可獨立滑動 ================= */
-@media (max-width: 767.98px) {
-  .main-container {
-    height: calc(100dvh - 58px); /* 扣除導覽列高度，剛好塞滿手機螢幕 */
-    overflow: hidden;
-  }
-
-  .main-container > .row {
-    display: flex;
-    flex-direction: column-reverse; /* 把地圖反轉到上方、清單到下方 */
-    height: 100%;
-    flex-wrap: nowrap;
-  }
-
-  .map-wrapper {
-    height: 40% !important; /* 地圖佔上方 40% */
-    min-height: 220px;
-    width: 100%;
-    flex: 0 0 auto;
-  }
-
-  #map {
-    height: 100%;
-    width: 100%;
-  }
-
-  .sidebar {
-    height: 60% !important; /* 清單佔下方 60% */
-    width: 100%;
-    overflow-y: auto !important; /* 允許清單獨立上下滑動 */
-    -webkit-overflow-scrolling: touch; /* iPhone 滑動更順暢 */
-    flex: 1 1 auto;
-  }
-}
-
-/* ================= 電腦版：維持清單在左、地圖在右 ================= */
-@media (min-width: 768px) {
-  .main-container {
-    height: calc(100vh - 64px);
-    overflow: hidden;
-  }
-
-  .main-container > .row {
-    height: 100%;
-  }
-
-  .sidebar {
-    height: 100%;
-    overflow-y: auto;
-  }
-
-  .map-wrapper,
-  #map {
-    height: 100%;
   }
 }
