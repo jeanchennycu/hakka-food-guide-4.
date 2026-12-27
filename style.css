@@ -844,3 +844,59 @@ body {
     overflow: visible;
   }
 }
+/* ================= 手機版：地圖在上、清單在下且可獨立滑動 ================= */
+@media (max-width: 767.98px) {
+  .main-container {
+    height: calc(100dvh - 58px); /* 扣除導覽列高度，剛好塞滿手機螢幕 */
+    overflow: hidden;
+  }
+
+  .main-container > .row {
+    display: flex;
+    flex-direction: column-reverse; /* 把地圖反轉到上方、清單到下方 */
+    height: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .map-wrapper {
+    height: 40% !important; /* 地圖佔上方 40% */
+    min-height: 220px;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  #map {
+    height: 100%;
+    width: 100%;
+  }
+
+  .sidebar {
+    height: 60% !important; /* 清單佔下方 60% */
+    width: 100%;
+    overflow-y: auto !important; /* 允許清單獨立上下滑動 */
+    -webkit-overflow-scrolling: touch; /* iPhone 滑動更順暢 */
+    flex: 1 1 auto;
+  }
+}
+
+/* ================= 電腦版：維持清單在左、地圖在右 ================= */
+@media (min-width: 768px) {
+  .main-container {
+    height: calc(100vh - 64px);
+    overflow: hidden;
+  }
+
+  .main-container > .row {
+    height: 100%;
+  }
+
+  .sidebar {
+    height: 100%;
+    overflow-y: auto;
+  }
+
+  .map-wrapper,
+  #map {
+    height: 100%;
+  }
+}
